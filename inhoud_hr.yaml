@@ -144,7 +144,9 @@ stappen:
     tijd: 15
     intro: "Probeer je stap nu echt, in Copilot. Je 3 punten uit deel 3 staan al klaar."
     tool_label: "In welke tool probeer je deze stap?"
-    tool_opties: ["Copilot"]  # {extern} heeft nog geen AI
+    # {extern} heeft nog geen AI. Met 1 tool toont de app geen keuze, tool_hulp en bronnen_tip.extern.
+    # Komt er AI in {extern}, zet die dan bij tool_opties. Dan worden die teksten weer zichtbaar.
+    tool_opties: ["Copilot"]
     tool_hulp: "Staan de gegevens die je nodig hebt in {extern}? Dan doe je de stap daar, met de AI van {extern}. Anders doe je hem in Copilot."
     punten_label: "Mijn 3 punten (uit deel 3, pas aan als dat nodig is)"
     waarom: "Copilot vraagt eerst wat ontbreekt en zegt aan het eind wat het aannam, zodat jij weet wat je moet controleren."
@@ -165,6 +167,7 @@ stappen:
     klantregel: "Gaat de tekst naar een medewerker of manager? Lees hem helemaal en check de gegevens tegen het beleid of het dossier. Een tekst van AI gaat nooit naar een ander zonder dat jij hem hebt gelezen."
     bijsturen_titel: "Niet goed genoeg? Stuur bij in 1 zin"
     bijsturen_tip: "Verander steeds 1 ding en vergelijk met het vorige antwoord. Is het beter?"
+    bijsturen_tekst: "Vul de [haakjes] in voordat je de prompt in Copilot plakt."
     bijsturen:
       - label: "Te algemeen"
         prompt: "Maak het specifieker voor [situatie]."
@@ -188,7 +191,7 @@ stappen:
       - "Mag het? Input en output veilig"
     scores: ["Bruikbaar", "Deels bruikbaar", "Niet bruikbaar"]
     herstel_label: "Wat moest je zelf nog doen voordat het bruikbaar was?"
-    teams: "Mijn stap: {stap}. Tool: {tool}. Score: {score}. Wat ik nog moest doen: {herstel}"
+    teams: "Mijn stap: {stap}. Score: {score}. Wat ik nog moest doen: {herstel}"
 
   plan:
     titel: "Je plan"

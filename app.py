@@ -525,9 +525,9 @@ elif ss.stap == 4:
     st.warning(s["bronnen_tip"]["extern" if is_extern(tool) else "copilot"])
     st.error(s["klantregel"])
     with st.expander(s["bijsturen_titel"]):
-        st.caption(s["bijsturen_tip"])
+        st.info(s["bijsturen_tip"] + " " + s.get("bijsturen_tekst", "Vul de [haakjes] in voordat je plakt.") + " " + KOPIEER_UITLEG)
         for h in s["bijsturen"]:
-            prompt(h["prompt"], h["label"], plak)
+            prompt(h["prompt"], h["label"], uitleg=False)
     bewaar_tekst(s["bijsturing_label"], "bijsturing", area=True)
     st.subheader("Controleer de uitkomst")
     vet(s["controle_intro"])
@@ -537,7 +537,10 @@ elif ss.stap == 4:
     herstel = bewaar_tekst(s["herstel_label"], "herstel", area=True)
     if keuze and herstel:
         deel_in_teams(vul_in(s["teams"], stap=ss.get("stap_keuze", ""), tool=tool or "", score=keuze.lower(), herstel=herstel))
-    navigatie(bool(tool) and bool(punten) and bool(keuze) and bool(herstel), "Kies je tool, kies een score en vul in wat je zelf nog moest doen.")
+    navigatie(
+        bool(tool) and bool(punten) and bool(keuze) and bool(herstel),
+        ("Kies je tool, kies" if len(s["tool_opties"]) > 1 else "Kies") + " een score en vul in wat je zelf nog moest doen.",
+    )
 
 elif ss.stap == 5:
     s = S["plan"]
