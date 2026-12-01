@@ -18,6 +18,8 @@ start:
 
 stappen:
   resultaat:
+    pijn_voorbeeld: "Bijvoorbeeld: klanten vragen vaak waar hun internationale pakket blijft, en elk antwoord kost me zoekwerk."
+    resultaat_voorbeeld: "Bijvoorbeeld: een antwoord aan een klant van wie het internationale pakket vertraagd is, met wat de klant nu kan doen."
     te_groot: "Klantvragen beantwoorden"
     beter: "Antwoord op een vraag over een vertraagd internationaal pakket"
     demos:

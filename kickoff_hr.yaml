@@ -18,6 +18,8 @@ start:
 
 stappen:
   resultaat:
+    pijn_voorbeeld: "Bijvoorbeeld: managers stellen ons steeds dezelfde vragen over verlof, en elk antwoord kost me tijd."
+    resultaat_voorbeeld: "Bijvoorbeeld: een antwoord aan een manager die vraagt hoe ouderschapsverlof werkt, met de regels die voor zijn medewerker gelden."
     te_groot: "Vragen van managers beantwoorden"
     beter: "Antwoord op de vraag die managers vaak stellen over ouderschapsverlof"
     demos:

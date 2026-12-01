@@ -430,7 +430,7 @@ elif ss.stap == 1:
         if s.get("pijn_label"):
             pijn = bewaar_tekst(s["pijn_label"], "pijn", area=True)
         else:  # geen kopje: de balk erboven zegt wat je invult
-            pijn = bewaar_tekst("Je zin", "pijn", area=True, label_visibility="collapsed")
+            pijn = bewaar_tekst("Je zin", "pijn", area=True, label_visibility="collapsed", placeholder=s.get("pijn_voorbeeld", ""))
         if s.get("ervaren"):
             st.caption("💡 " + s["ervaren"])
         if not pijn:
@@ -452,22 +452,22 @@ elif ss.stap == 1:
     a, b, c = st.columns(3)
     a.markdown(f"**:orange[{s.get('te_groot_titel', 'Te breed')}]**  \n{s['te_groot']}")
     b.markdown(f"**:orange[{s.get('beter_titel', 'Concreet genoeg')}]**  \n{s['beter']}")
-    c.markdown(f"**:orange[{s.get('demos_titel', 'Andere voorbeelden')}]**\n" + "\n".join(f"- {x}" for x in s["demos"]))
+    c.markdown(f"**:orange[{s.get('demos_titel', 'Andere voorbeelden')}]**  \n" + "  \n".join(s["demos"]))
     if s.get("beter_waarom"):
         st.caption(s["beter_waarom"])
     if s.get("ervaren") and not (s.get("pijn_label") or s.get("pijn_balk")):
         st.caption("💡 " + s["ervaren"])
     if s.get("resultaat_vraag"):  # begeleidende tekst in plaats van een kopje boven het veld
         st.write(s["resultaat_vraag"])
-        res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True, label_visibility="collapsed")
+        res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True, label_visibility="collapsed", placeholder=s.get("resultaat_voorbeeld", ""))
     else:
-        res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True)
-    with st.expander("🔎 " + s["weet_niet_titel"]):
-        st.write(s["weet_niet_tekst"])
-        prompt(s["weet_niet_prompt"])
-    st.info(f"{s['extern_tekst']}\n\n🔒 **Mag het?** {C['dataregel']}")
-    if res and s.get("resultaat_klaar"):  # direct boven Volgende: het laatste wat een scanner leest
-        st.success(s["resultaat_klaar"])
+        res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True, placeholder=s.get("resultaat_voorbeeld", ""))
+    # Agenda-hulp: duidelijk zichtbaar, niet weggestopt.
+    st.markdown(f"**🔎 {s['weet_niet_titel']}**")
+    st.write(s["weet_niet_tekst"])
+    prompt(s["weet_niet_prompt"])
+    # Dataregel klein onderaan, zonder balk. Staat ook in de zijbalk.
+    st.caption(f"{s['extern_tekst']} 🔒 **Mag het?** {C['dataregel']}")
     navigatie(bool(res), "Vul in wat je oplevert, en voor wie.")
 
 elif ss.stap == 2:

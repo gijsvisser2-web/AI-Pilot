@@ -50,6 +50,8 @@ stappen:
     intro: "Vandaag ontdek je hoe Copilot je helpt in je dagelijkse werk. Heb je al een idee, een usecase of een agent? Top, schrijf het hieronder op. In de vraag daarna zoek je het resultaat erachter. Nog geen idee? Geen probleem. De app helpt je op weg.\n\nGebruik je Copilot al dagelijks of heb je al meerdere agents gebouwd? Kijk dan juist kritisch: waar wil je echt iets verbeteren, en voegt Copilot daar iets toe?\n\nIn dit deel bepaal je waar je mee aan de slag gaat. Dat doe je met 2 vragen. Je antwoord neem je daarna mee naar Copilot."
     pijn_balk: "**Eerst: wat wil je in je werk of in je team sneller of makkelijker doen?** Denk aan iets dat steeds terugkomt en jou of je team veel tijd of moeite kost. Schrijf het in 1 zin hieronder op."
     # Geen pijn_label: het veld heeft geen eigen kopje, de blauwe balk erboven zegt wat je invult.
+    # pijn_voorbeeld en resultaat_voorbeeld staan grijs in het lege veld. Ze laten de opbouw van een goede zin zien.
+    pijn_voorbeeld: "Bijvoorbeeld: collega's stellen ons steeds dezelfde vragen over een werkwijze, en elk antwoord kost me tijd."
     pijn_wacht: "Klik na het invullen buiten het vak."
     pijn_fout: "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."
     pijn_klaar: "**Top, je hebt een vertrekpunt.**"
@@ -63,7 +65,7 @@ stappen:
       - "Een nieuw document samenvatten in 5 vragen en antwoorden voor je team"
     resultaat_vraag: "Schrijf hieronder wat je oplevert, en voor wie."
     resultaat_label: "Wat lever je op, en voor wie?"  # niet zichtbaar als resultaat_vraag er staat
-    resultaat_klaar: "**Mooi.** Klik op Volgende. In deel 2 laat je Copilot je interviewen over dit resultaat."
+    resultaat_voorbeeld: "Bijvoorbeeld: een antwoord aan een collega die vraagt hoe een werkwijze in elkaar zit, met de stappen die voor hem gelden."
     extern_tekst: "Werk je vooral in {extern}? Dan mag je resultaat daar ook over gaan. Je onderzoekt het in Copilot, zonder gegevens uit {extern}."
     weet_niet_titel: "Weet je niet wat je kiest? Laat Copilot je agenda bekijken"
     weet_niet_tekst: "Kopieer deze prompt naar Copilot. Copilot kijkt in je agenda en stelt je 3 vragen. Je krijgt 5 resultaten die je regelmatig oplevert. Kies er 1."
