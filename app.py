@@ -71,7 +71,7 @@ st.set_page_config(page_title=C["titel"], page_icon="📦", layout="centered")
 ss = st.session_state
 ss.setdefault("stap", 0)
 ss.setdefault("code1", False)
-ss.setdefault("code2", False)
+ss.setdefault("code2", not S.get("wacht"))  # geen wacht in de yaml: geen wachtpagina, deelnemers gaan door
 
 
 # ---------- hulpfuncties ----------
@@ -331,6 +331,7 @@ def eerste_prompt():
 def gebruikte_prompts():
     return [
         ("Interview", vul_in(S["interview"]["prompt"], resultaat=ss.get("resultaat", ""))),
+        *([("Stappen in een tabel", S["interview"]["afsluit_prompt"])] if S["interview"].get("afsluit_prompt") else []),
         ("Eerste resultaat", eerste_prompt()),
     ]
 
@@ -414,6 +415,8 @@ elif ss.stap == 1:
     c.markdown(f"**:orange[{s.get('demos_titel', 'Andere voorbeelden')}]**\n" + "\n".join(f"- {x}" for x in s["demos"]))
     if s.get("beter_waarom"):
         st.caption(s["beter_waarom"])
+    if s.get("ervaren"):
+        st.caption("💡 " + s["ervaren"])
     res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True)
     with st.expander("🔎 " + s["weet_niet_titel"]):
         st.write(s["weet_niet_tekst"])
@@ -430,12 +433,18 @@ elif ss.stap == 2:
     if s.get("opbouw"):
         st.caption(s["opbouw"])
     waarom(s)
+    if s.get("regie"):
+        st.markdown(f"**{s.get('regie_titel', 'Zo houd je de regie')}**\n" + "\n".join(f"- {x}" for x in s["regie"]))
     st.warning(s["waarschuwing"])
     with st.expander(s.get("hulp_titel", "Loopt het gesprek met Copilot anders dan verwacht?")):
         st.info(s.get("hulp_tekst", "Kopieer de prompt die bij jouw situatie past en plak hem in je gesprek met Copilot. Ga daarna verder met het interview.") + " " + KOPIEER_UITLEG)
         for h in s["hulp"]:
             prompt(h["prompt"], h["label"], uitleg=False)
         st.caption(s["terug_tip"])
+    if s.get("afsluit_prompt"):
+        st.markdown(f"#### {s.get('afsluit_titel', 'Klaar met het gesprek?')}")
+        st.write(s.get("afsluit_tekst", ""))
+        prompt(s["afsluit_prompt"])
     navigatie()
 
 elif ss.stap == 3:
