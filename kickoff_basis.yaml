@@ -43,27 +43,25 @@ stappen:
   resultaat:
     titel: "Je resultaat"
     tijd: 5
-    # vooraf staat bovenaan deel 1. Op de startpagina leest niemand, daar vullen deelnemers alleen hun functie in.
-    vooraf: "Je begint vandaag bij je werk, niet bij AI. Ook als je Copilot dagelijks gebruikt of al agents bouwde. Je onderzoekt welk resultaat je wilt, welke stappen daarvoor nodig zijn en waar AI helpt. Een perfecte prompt is niet nodig: begin een gesprek en stuur bij. Je werkt op je eigen tempo."
-    intro: "Eerst kijk je naar wat je in je werk merkt. Daarna maak je er een concreet resultaat van. Een resultaat mag klein zijn. Bijvoorbeeld: informatie verzamelen ter voorbereiding op een gesprek, een analyse van 3 voorstellen, een opgestelde brief of een user story."
-    pijn_titel: "a. Pijn of kans"
-    pijn_label: "Waar loop je regelmatig tegenaan? Of wat zou je graag sneller, beter of makkelijker doen?"
-    pijn_wacht: "Klik na het invullen buiten het vak. Dan verschijnt de volgende vraag."
+    # Deel 1 neemt de deelnemer mee in 2 vragen. De 2e vraag verschijnt pas als de 1e is ingevuld.
+    # Blauwe balken (_balk, _waarom): wat je nu doet en waarom. Groene balken (_klaar): goed zo, dit komt hierna.
+    # Wie alleen de balken leest, moet de hele route meekrijgen.
+    intro: "Vandaag begin je bij je werk, niet bij AI. Ook als je Copilot al dagelijks gebruikt of al meerdere agents hebt gebouwd. In dit deel bepaal je waar je mee aan de slag gaat. Dat doe je met 2 vragen. Je antwoord neem je daarna mee naar Copilot."
+    pijn_balk: "**Eerst: wat merk je in je werk of binnen jouw team?** Denk aan iets dat steeds terugkomt en jou of jouw team tijd of moeite kost. Of iets dat je graag sneller of beter zou doen. 1 zin is genoeg."
+    pijn_label: "Waar loop je tegenaan, of wat wil je beter doen?"
+    ervaren: "Heb je al een AI-idee of een agent? Begin daar gerust mee. In de volgende vraag zoek je het resultaat erachter."
+    pijn_wacht: "Klik na het invullen buiten het vak."
     pijn_fout: "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."
-    resultaat_titel: "b. Je resultaat"
-    resultaat_waarom: "Waarom een resultaat? Een pijn of kans is vaak breed. Een resultaat maakt het concreet: iets dat je oplevert, voor iemand. Daarin zie je de stappen, en straks kun je toetsen of Copilot echt helpt. Dit voelt soms lastig, of als een omweg. Dat is normaal. Van een gevoel naar iets concreets gaan is precies het denkwerk van deze oefening."
-    goed_kort: "Een goed resultaat is concreet, komt regelmatig terug en kost je nu tijd of moeite."
-    goed_resultaat:
-      - "komt regelmatig terug, of is steeds hetzelfde soort werk"
-      - "is voor jezelf of voor een ander: een collega, klant, manager of andere afdeling"
-      - "kost je moeite of tijd"
+    pijn_klaar: "**Top, je hebt een vertrekpunt.** Nu maak je het concreet: wat lever je in die situatie op, en voor wie?"
+    resultaat_uitleg: "Dat noemen we je resultaat. Het mag klein zijn: informatie verzamelen voor een gesprek, een analyse van 3 voorstellen, een brief of een user story."
+    resultaat_waarom: "**Waarom een resultaat?** Waar je tegenaan loopt is vaak breed. Een resultaat is iets wat je maakt, voor iemand. Daarin zie je welke stappen je zet. En straks kun je checken of Copilot echt helpt. Voelt dit lastig of als een omweg? Dat is normaal. Dit is het denkwerk van vandaag."
     te_groot: "Vragen van collega's beantwoorden"
     beter: "Antwoord op de vraag die collega's het vaakst stellen over een vaste regel of werkwijze"
     demos:
       - "Een verslag maken van de notities van een overleg"
       - "Een nieuw document samenvatten in 5 vragen en antwoorden voor je team"
-    ervaren: "Heb je al een AI-idee, usecase of agent? Gebruik die gerust als vertrekpunt. Onderzoek welk resultaat erachter zit."
-    resultaat_label: "Welk concreet resultaat probeer je in die situatie op te leveren, en voor wie?"
+    resultaat_label: "Wat lever je op, en voor wie?"
+    resultaat_klaar: "**Mooi.** Klik op Volgende. In deel 2 laat je Copilot je interviewen over dit resultaat."
     extern_tekst: "Werk je vooral in {extern}? Dan mag je resultaat daar ook over gaan. Je onderzoekt het in Copilot, zonder gegevens uit {extern}."
     weet_niet_titel: "Weet je niet wat je kiest? Laat Copilot je agenda bekijken"
     weet_niet_tekst: "Kopieer deze prompt naar Copilot. Copilot kijkt in je agenda en stelt je 3 vragen. Je krijgt 5 resultaten die je regelmatig oplevert. Kies er 1."
