@@ -400,7 +400,8 @@ if ss.stap > 0:
 # ---------- stappen ----------
 if ss.stap == 0:
     st.title(C["titel"])
-    st.write(C["start"]["tekst"])
+    if C["start"].get("tekst"):
+        st.write(C["start"]["tekst"])
     st.info(C["start"]["zo_werk_je"])
     waarom(C["start"])
     st.caption(C["start"]["functie_hulp"])
@@ -421,6 +422,8 @@ elif ss.stap == 1:
     s = S["resultaat"]
     st.title(s["titel"])
     tijd(s["tijd"])
+    if s.get("vooraf"):
+        st.info(s["vooraf"])
     st.write(s["intro"])
     pijn = True  # zonder pijn_label in de yaml: meteen het resultaat, zoals eerst
     if s.get("pijn_label"):
@@ -590,7 +593,7 @@ elif ss.stap == 5:
     for i, label in enumerate(s["tests"], 1):
         bewaar_tekst(label, f"test{i}")
     st.subheader("Bewaar je werk")
-    st.write("In de pdf staat alles: je resultaat, je tabel, je gekozen stap met je 3 punten, de tool, je eerste resultaat, je plan en de prompts.")
+    st.write("In de pdf staat alles wat je vandaag deed, met de prompts.")
     st.download_button(
         "⬇ Download alles als pdf",
         data=maak_pdf(),
