@@ -452,7 +452,7 @@ elif ss.stap == 1:
     a, b, c = st.columns(3)
     a.markdown(f"**:orange[{s.get('te_groot_titel', 'Te breed')}]**  \n{s['te_groot']}")
     b.markdown(f"**:orange[{s.get('beter_titel', 'Concreet genoeg')}]**  \n{s['beter']}")
-    c.markdown(f"**:orange[{s.get('demos_titel', 'Andere voorbeelden')}]**  \n" + "  \n".join(s["demos"]))
+    c.markdown(f"**:orange[{s.get('demos_titel', 'Andere voorbeelden')}]**  \n" + "\n\n".join(s["demos"]))
     if s.get("beter_waarom"):
         st.caption(s["beter_waarom"])
     if s.get("ervaren") and not (s.get("pijn_label") or s.get("pijn_balk")):
