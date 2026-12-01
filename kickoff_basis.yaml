@@ -56,7 +56,7 @@ stappen:
     pijn_fout: "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."
     pijn_klaar: "**Top, je hebt een vertrekpunt.**"
     resultaat_uitleg: "Nu maak je het concreet. Copilot werkt het best als je precies zegt wat je wilt hebben. Vraag je iets vaags, dan krijg je iets algemeens terug. Daarom maak je van je vertrekpunt een resultaat: iets wat je maakt, voor iemand."
-    resultaat_waarom: "**Waarom een resultaat?**\n- Je ziet welke stappen je zet om het te maken. In deel 2 zoekt Copilot met je mee.\n- Je weet wanneer het goed is. Zo kun je straks checken of Copilot echt helpt.\n\nVoelt dit lastig of als een omweg? Dat is normaal. Dit is het denkwerk van vandaag."
+    resultaat_waarom: "**Waarom een resultaat?**\n- Iets maken doe je in stappen, zoals informatie zoeken, ordenen en schrijven. Met een concreet resultaat in gedachten is het makkelijker om de stappen ernaartoe te benoemen. In deel 2 breng je ze samen met Copilot in kaart en kijk je bij welke stap AI iets toevoegt.\n- Je weet hoe het eindresultaat eruit moet zien. Daardoor kun je goed beoordelen of Copilot je geeft wat je zoekt.\n\nVoelt dit lastig of als een omweg? Dat is normaal. Dit is het denkwerk van vandaag."
     te_groot_hint: "Wat we vaak zien: een resultaat dat te groot is. Kijk naar de voorbeelden hieronder."
     te_groot: "Vragen van collega's beantwoorden"
     beter: "Antwoord op de vraag die collega's het vaakst stellen over een vaste regel of werkwijze"
