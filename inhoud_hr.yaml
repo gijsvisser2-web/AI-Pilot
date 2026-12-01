@@ -14,7 +14,7 @@ sessie: "Kickoff, deel 2"
 # De externe applicatie van deze pilot, bijvoorbeeld TOPdesk. Leeg laten: "een externe applicatie".
 extern: "het HR-systeem"
 
-# Wie de sessie geeft. Leeg laten: "Gijs". Een voornaam mag ook: dan staat er bijvoorbeeld "Wacht op Sanne".
+# Wie de sessie geeft. Leeg laten: "Gijs". Een voornaam mag ook: dan staat er bijvoorbeeld "Wacht op [voornaam]".
 trainer: "de trainer"
 
 dataregel: "Wat in SharePoint staat, gebruik je in Copilot. Wat in {extern} staat, gebruik je in {extern}. Zet geen persoonsgegevens of financiële gegevens van de ene applicatie in de andere. Twijfel je? Vraag het AI CoE."
