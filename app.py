@@ -422,25 +422,27 @@ elif ss.stap == 1:
     s = S["resultaat"]
     st.title(s["titel"])
     tijd(s["tijd"])
-    if s.get("vooraf"):
-        st.info(s["vooraf"])
     st.write(s["intro"])
-    pijn = True  # zonder pijn_label in de yaml: meteen het resultaat, zoals eerst
     if s.get("pijn_label"):
-        st.markdown(f"#### {s.get('pijn_titel', 'a. Pijn of kans')}")
+        # Vraag 1: wat merk je. Vraag 2 (resultaat) verschijnt pas als deze is ingevuld.
+        if s.get("pijn_balk"):
+            st.info(s["pijn_balk"])
         pijn = bewaar_tekst(s["pijn_label"], "pijn", area=True)
         if s.get("ervaren"):
             st.caption("💡 " + s["ervaren"])
         if not pijn:
-            st.caption(s.get("pijn_wacht", "Vul eerst je pijn of kans in. Klik daarna buiten het vak."))
+            st.caption(s.get("pijn_wacht", "Klik na het invullen buiten het vak."))
             navigatie(False, s.get("pijn_fout", "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."))
             st.stop()
-        st.markdown(f"#### {s.get('resultaat_titel', 'b. Je resultaat')}")
-        if s.get("resultaat_waarom"):
-            st.caption(s["resultaat_waarom"])
+        if s.get("pijn_klaar"):
+            st.success(s["pijn_klaar"])
+    if s.get("resultaat_uitleg"):
+        st.write(s["resultaat_uitleg"])
+    if s.get("resultaat_waarom"):
+        st.info(s["resultaat_waarom"])
     if s.get("goed_kort"):
         st.info(s["goed_kort"])
-    else:
+    elif s.get("goed_resultaat"):
         st.info("**Een goed resultaat**\n" + "\n".join(f"- {x}" for x in s["goed_resultaat"]))
     a, b, c = st.columns(3)
     a.markdown(f"**:orange[{s.get('te_groot_titel', 'Te breed')}]**  \n{s['te_groot']}")
@@ -454,8 +456,10 @@ elif ss.stap == 1:
     with st.expander("🔎 " + s["weet_niet_titel"]):
         st.write(s["weet_niet_tekst"])
         prompt(s["weet_niet_prompt"])
+    if res and s.get("resultaat_klaar"):
+        st.success(s["resultaat_klaar"])
     st.info(f"{s['extern_tekst']}\n\n🔒 **Mag het?** {C['dataregel']}")
-    navigatie(bool(res), "Vul in wat je regelmatig oplevert, en voor wie.")
+    navigatie(bool(res), "Vul in wat je oplevert, en voor wie.")
 
 elif ss.stap == 2:
     s = S["interview"]
