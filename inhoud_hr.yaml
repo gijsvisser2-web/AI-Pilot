@@ -41,7 +41,7 @@ stappen:
   resultaat:
     titel: "Je resultaat"
     tijd: 5
-    intro: "Je begint bij wat je in je werk merkt. Daarna maak je er een concreet resultaat van."
+    intro: "Je begint bij wat je in je werk merkt. Daarna maak je er een concreet resultaat van. Een resultaat mag klein zijn. Bijvoorbeeld: informatie verzamelen ter voorbereiding op een gesprek, een analyse van 3 voorstellen, een opgestelde brief of een user story."
     pijn_titel: "a. Pijn of kans"
     pijn_label: "Waar loop je regelmatig tegenaan? Of wat zou je graag sneller, beter of makkelijker doen?"
     pijn_wacht: "Klik na het invullen buiten het vak. Dan verschijnt de volgende vraag."
