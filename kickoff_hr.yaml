@@ -30,7 +30,7 @@ stappen:
 
   kies:
     stap_hulp: "Beschrijf in woorden wat je in deze stap doet, niet het nummer uit de tabel. Bijvoorbeeld: \"De belangrijkste punten uit een HR-beleidsdocument samenvatten voor mijn antwoord aan een manager.\""
-    punten_hulp: "Bedenk drie dingen die in de uitkomst moeten staan om deze stap bruikbaar te maken. Zo kun je straks controleren of Copilot een goed resultaat oplevert. Bij een antwoord over verlof kan dat zijn: het aantal verlofdagen, de ingangsdatum en wie de aanvraag goedkeurt. Lukt het niet om 3 punten te noemen? Dan is je stap waarschijnlijk te groot."
+    punten_hulp: "Bedenk 3 dingen die in de uitkomst moeten staan om deze stap bruikbaar te maken. Zo kun je straks controleren of de uitkomst van Copilot goed is. Bij een antwoord over verlof kan dat zijn: het aantal verlofdagen, de ingangsdatum en wie de aanvraag goedkeurt. Lukt het niet om 3 punten te noemen? Dan is je stap waarschijnlijk te groot."
 
   eerste:
     # Het HR-systeem heeft nog geen AI, daarom alleen Copilot (uit de basis).
