@@ -1,7 +1,8 @@
 """Sessie 2 AI-pilot: bouw je werkwijze.
 
-Alle teksten, prompts en codewoorden staan in inhoud_sessie2.yaml (of inhoud_sessie2_<pilot>.yaml).
-Kies een andere pilot met ?pilot=<naam> achter de link, bijvoorbeeld ?pilot=hr.
+Alle teksten en prompts staan in sessie2_basis.yaml. Per afdeling legt sessie2_<afdeling>.yaml
+daar alleen de verschillen overheen, vooral voorbeelden. Kies de afdeling met ?pilot=<naam>
+achter de link, bijvoorbeeld ?pilot=hr. Zonder ?pilot= laadt de app cc.
 De app slaat niets op. Invoer blijft alleen in de sessie van de deelnemer.
 
 Staat er in de yaml een blok "tools" met 2 opties, dan kiest de deelnemer in stap 1
@@ -19,17 +20,27 @@ from fpdf import FPDF
 
 MAP = Path(__file__).parent
 TRAINER_STANDAARD = "Gijs"
+STANDAARD_PILOT = "cc"  # zonder ?pilot= in de link
 
 
 def kies_bestand():
-    """inhoud_sessie2_<pilot>.yaml als ?pilot=<pilot> in de link staat en het bestand bestaat, anders inhoud_sessie2.yaml."""
+    """sessie2_<pilot>.yaml als ?pilot=<pilot> in de link staat en het bestand bestaat, anders sessie2_cc.yaml.
+    Bestaat het afdelingsbestand niet, dan alleen de basis."""
     try:
         pilot = str(st.query_params.get("pilot", ""))
     except Exception:
         pilot = ""
-    pilot = re.sub(r"[^a-z0-9_]", "", pilot.lower())
-    bestand = MAP / f"inhoud_sessie2_{pilot}.yaml"
-    return bestand if pilot and bestand.exists() else MAP / "inhoud_sessie2.yaml"
+    pilot = re.sub(r"[^a-z0-9_]", "", pilot.lower()) or STANDAARD_PILOT
+    bestand = MAP / f"sessie2_{pilot}.yaml"
+    return bestand if pilot != "basis" and bestand.exists() else None
+
+
+def leg_over(basis, afdeling):
+    """Legt het afdelingsbestand over de basis. Blokken worden samengevoegd, losse teksten en lijsten vervangen."""
+    uit = dict(basis)
+    for k, w in (afdeling or {}).items():
+        uit[k] = leg_over(basis[k], w) if isinstance(w, dict) and isinstance(basis.get(k), dict) and w else w
+    return uit
 
 
 def vervang(waarde, naam, tekst):
@@ -43,9 +54,12 @@ def vervang(waarde, naam, tekst):
     return waarde
 
 
-C = yaml.safe_load(kies_bestand().read_text(encoding="utf-8"))
+C = yaml.safe_load((MAP / "sessie2_basis.yaml").read_text(encoding="utf-8"))
+if kies_bestand():
+    C = leg_over(C, yaml.safe_load(kies_bestand().read_text(encoding="utf-8")))
 TRAINER = (C.get("trainer") or "").strip() or TRAINER_STANDAARD
 C = vervang(C, "trainer", TRAINER)
+C = vervang(C, "gegevens", (C.get("gegevens") or "").strip() or "persoonsgegevens of klantgegevens")
 CODES = C.get("codewoorden") or {}  # leeg: geen codewoorden, deelnemers gaan zelf verder
 S = C["stappen"]
 TOOLS = C.get("tools")
