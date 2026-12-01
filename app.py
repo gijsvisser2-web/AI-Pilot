@@ -72,7 +72,7 @@ S = C["stappen"]
 
 STAPPEN = [
     "Start",
-    "1. Je resultaat",
+    "1. " + S["resultaat"].get("zijbalk", "Je resultaat"),
     "2. Copilot interviewt je",
     "3. Check en kies",
     "4. Je eerste resultaat",
@@ -423,11 +423,14 @@ elif ss.stap == 1:
     st.title(s["titel"])
     tijd(s["tijd"])
     st.write(s["intro"])
-    if s.get("pijn_label"):
+    if s.get("pijn_label") or s.get("pijn_balk"):
         # Vraag 1: wat merk je. Vraag 2 (resultaat) verschijnt pas als deze is ingevuld.
         if s.get("pijn_balk"):
             st.info(s["pijn_balk"])
-        pijn = bewaar_tekst(s["pijn_label"], "pijn", area=True)
+        if s.get("pijn_label"):
+            pijn = bewaar_tekst(s["pijn_label"], "pijn", area=True)
+        else:  # geen kopje: de balk erboven zegt wat je invult
+            pijn = bewaar_tekst("Je zin", "pijn", area=True, label_visibility="collapsed")
         if s.get("ervaren"):
             st.caption("💡 " + s["ervaren"])
         if not pijn:
@@ -450,15 +453,15 @@ elif ss.stap == 1:
     c.markdown(f"**:orange[{s.get('demos_titel', 'Andere voorbeelden')}]**\n" + "\n".join(f"- {x}" for x in s["demos"]))
     if s.get("beter_waarom"):
         st.caption(s["beter_waarom"])
-    if s.get("ervaren") and not s.get("pijn_label"):
+    if s.get("ervaren") and not (s.get("pijn_label") or s.get("pijn_balk")):
         st.caption("💡 " + s["ervaren"])
     res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True)
     with st.expander("🔎 " + s["weet_niet_titel"]):
         st.write(s["weet_niet_tekst"])
         prompt(s["weet_niet_prompt"])
-    if res and s.get("resultaat_klaar"):
-        st.success(s["resultaat_klaar"])
     st.info(f"{s['extern_tekst']}\n\n🔒 **Mag het?** {C['dataregel']}")
+    if res and s.get("resultaat_klaar"):  # direct boven Volgende: het laatste wat een scanner leest
+        st.success(s["resultaat_klaar"])
     navigatie(bool(res), "Vul in wat je oplevert, en voor wie.")
 
 elif ss.stap == 2:
