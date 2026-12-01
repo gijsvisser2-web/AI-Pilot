@@ -5,7 +5,8 @@
 # {extern} wordt overal vervangen door de waarde van extern hieronder.
 # {dataregel} wordt overal vervangen door de tekst van dataregel hieronder.
 # {trainer} wordt overal vervangen door de naam bij trainer hieronder.
-# In prompts vult de app {functie}, {afdeling}, {resultaat}, {stap}, {oplevert} en {punten} in.
+# Geen wacht: in dit bestand. Daardoor slaat de app de wachtpagina voor deel 4 over.
+# In prompts vult de app {functie}, {afdeling}, {pijn}, {resultaat}, {stap}, {oplevert} en {punten} in.
 
 titel: "Van resultaat naar taak"
 pilot: "AI-pilot HR"
@@ -14,8 +15,8 @@ sessie: "Kickoff, deel 2"
 # De externe applicatie van deze pilot, bijvoorbeeld TOPdesk. Leeg laten: "een externe applicatie".
 extern: "het HR-systeem"
 
-# Wie de sessie geeft. Leeg laten: "Gijs".
-trainer: "Gijs"
+# Wie de sessie geeft. Leeg laten: "Gijs". Een voornaam mag ook: dan staat er bijvoorbeeld "Wacht op [voornaam]".
+trainer: "de trainer"
 
 dataregel: "Wat in SharePoint staat, gebruik je in Copilot. Wat in {extern} staat, gebruik je in {extern}. Zet geen persoonsgegevens of financiële gegevens van de ene applicatie in de andere. Twijfel je? Vraag het AI CoE."
 
@@ -28,19 +29,25 @@ zijbalk_waarschuwingen:
   - "Geen persoonsgegevens of financiële gegevens uit {extern} in Copilot."
 
 start:
-  tekst: "Je hebt net uitleg en 2 demo's gezien. Nu ga je zelf aan de slag, op je eigen tempo. De app heeft 5 delen."
+  tekst: "Vandaag beginnen we niet bij AI, maar bij je werk. Misschien gebruik je Copilot dagelijks of heb je al agents gebouwd. Vandaag onderzoek je welk resultaat je wilt bereiken, welke stappen daarvoor nodig zijn en waar AI je kan helpen. Je hoeft geen perfecte prompt te schrijven. Begin gewoon een gesprek en stuur Copilot bij als dat nodig is. De app heeft 5 delen. Je werkt op je eigen tempo."
   zo_werk_je: "Zet deze app links op je scherm en Copilot Chat rechts. Om een prompt te kopiëren ga je met je muis over het grijze vak. Rechtsboven verschijnt een kopieericoon."
   functie_label: "Mijn functie (bijvoorbeeld: HR-adviseur, recruiter, medewerker HR Services)"
   functie_hulp: "De app zet je functie en afdeling in de prompts. Vul je functie in, niet je naam."
   afdeling_label: "Mijn afdeling of team (bijvoorbeeld: HR Services, Recruitment, Learning & Development)"
   afdeling_standaard: "HR"
-  waarom: "Deze route stuurt Copilot stap voor stap: eerst laten begrijpen, dan pas laten maken."
+  waarom: "Je kiest zelf je werk. De route geeft de manier van denken: van resultaat naar stappen, en dan 1 stap met Copilot."
 
 stappen:
   resultaat:
     titel: "Je resultaat"
     tijd: 5
-    intro: "Denk aan iets dat regelmatig terugkomt in je werk en dat je tijd of moeite kost. Kies een concreet resultaat dat je voor jezelf of iemand anders maakt, bijvoorbeeld voor een medewerker, manager of collega."
+    intro: "Je begint bij wat je in je werk merkt. Daarna maak je er een concreet resultaat van. Een resultaat mag klein zijn. Bijvoorbeeld: informatie verzamelen ter voorbereiding op een gesprek, een analyse van 3 voorstellen, een opgestelde brief of een user story."
+    pijn_titel: "a. Pijn of kans"
+    pijn_label: "Waar loop je regelmatig tegenaan? Of wat zou je graag sneller, beter of makkelijker doen?"
+    pijn_wacht: "Klik na het invullen buiten het vak. Dan verschijnt de volgende vraag."
+    pijn_fout: "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."
+    resultaat_titel: "b. Je resultaat"
+    resultaat_waarom: "Waarom een resultaat? Een pijn of kans is vaak breed. Een resultaat maakt het concreet: iets dat je oplevert, voor iemand. Daarin zie je de stappen, en straks kun je toetsen of Copilot echt helpt. Dit voelt soms lastig, of als een omweg. Dat is normaal. Van een gevoel naar iets concreets gaan is precies het denkwerk van deze oefening."
     goed_kort: "Een goed resultaat is concreet, komt regelmatig terug en kost je nu tijd of moeite."
     goed_resultaat:
       - "komt regelmatig terug, of is steeds hetzelfde soort werk"
@@ -51,7 +58,8 @@ stappen:
     demos:
       - "Een vacaturetekst opstellen uit de notities van een intake met een manager"
       - "Een nieuwe regeling samenvatten in 5 vragen en antwoorden voor medewerkers"
-    resultaat_label: "Wat lever je regelmatig op, en voor wie?"
+    ervaren: "Heb je al een AI-idee, usecase of agent? Gebruik die gerust als vertrekpunt. Onderzoek welk werkresultaat erachter zit."
+    resultaat_label: "Welk concreet resultaat probeer je in die situatie op te leveren, en voor wie?"
     extern_tekst: "Je mag ook een taak kiezen die je normaal in {extern} uitvoert. Tijdens deze oefening onderzoek je in Copilot hoe AI je bij die taak kan ondersteunen, zonder gegevens uit {extern} over te nemen."
     weet_niet_titel: "Weet je niet wat je kiest? Laat Copilot je agenda bekijken"
     weet_niet_tekst: "Kopieer deze prompt naar Copilot. Copilot kijkt in je agenda en stelt je 3 vragen. Je krijgt 5 resultaten die je regelmatig oplevert. Kies er 1."
@@ -60,21 +68,21 @@ stappen:
   interview:
     titel: "Laat Copilot je interviewen"
     tijd: 10
-    intro: "Kopieer de prompt hieronder naar Copilot Chat en laat Copilot je stap voor stap interviewen over het resultaat dat je hebt gekozen. Beantwoord de vragen één voor één. Je resultaat uit deel 1 staat al in de prompt."
-    waarom_titel: "Waarom deze vragen?"
-    waarom: "Copilot probeert eerst te begrijpen hoe je de taak uitvoert en waar je tegenaan loopt. Zo kan Copilot gerichter bepalen bij welke stappen AI kan ondersteunen."
-    prompt: |-
-      Ik werk als {functie} bij {afdeling} van PostNL.
-
-      Doel: ik wil uitzoeken waar Copilot mij helpt bij dit resultaat: {resultaat}. Check eerst in 1 zin of dit iets is dat regelmatig terugkomt. Zo niet, help me met maximaal 2 vragen een beter resultaat te kiezen.
-
-      Context: interview me over de laatste keer dat ik het maakte. Vraag eerst waar het meeste gedoe zat. Vraag daarna vooral door op dat deel: wat ik deed, waar het stokte (zoeken, wachten of afstemmen), en wat ik opnieuw moest doen.
-
-      Actie: stel 1 vraag tegelijk en zet erbij welke vraag het is, bijvoorbeeld "Vraag 2 van maximaal 8". Geef bij elke vraag een kort voorbeeld van een antwoord. Bouw voort op mijn antwoorden. Past een vraag niet bij mijn situatie, sla hem dan over. Vraag niet naar tijd of minuten. Vat na 4 vragen in 2 zinnen samen wat je begrijpt en vraag of het klopt. Noem geen persoonsgegevens.
-
-      Verwachting: geef na maximaal 8 vragen alleen een tabel met 3 kolommen: Stap, Gedoe, Kans met Copilot (hoog of laag, met een korte reden). Maximaal 6 woorden per vakje. Alleen stappen die ik noemde, voeg er geen toe. Bedenk nog geen oplossingen.
+    intro: "Je hebt een resultaat gekozen. Nu ontdek je welke stappen daarvoor nodig zijn en waar het meeste gedoe zit. Je hoeft geen perfecte prompt te schrijven. Begin gewoon een gesprek. De prompt hieronder is een startpunt, je mag hem ook in je eigen woorden typen."
+    waarom_titel: "Waarom zo kort?"
+    waarom: "Een korte vraag is genoeg om te beginnen. Jij weet hoe het werk gaat. Copilot stelt de vragen, jij houdt de regie."
+    regie_titel: "Zo houd je de regie"
+    regie:
+      - "Beantwoord de vragen van Copilot."
+      - "Vertel hoe het de laatste keer echt ging."
+      - "Snap je een vraag niet? Vraag om uitleg."
+      - "Gaat het gesprek de verkeerde kant op? Stuur Copilot bij."
+    prompt: "Ik wil onderzoeken hoe ik dit resultaat maak en waar AI mij kan helpen: {resultaat}. Aanleiding: {pijn}. Interview me hierover. Stel steeds 1 vraag tegelijk."
     waarschuwing: "Vraagt Copilot naar een medewerker, een naam of een personeelsnummer? Antwoord in algemene woorden: \"een medewerker met een vraag over verlof\"."
-    terug_tip: "Stelt Copilot voor om een ander resultaat te kiezen? Ga terug naar deel 1 en pas je resultaat aan. De prompts passen zich vanzelf aan."
+    terug_tip: "Wil je toch een ander resultaat? Ga terug naar deel 1 en pas het aan. De prompts passen zich vanzelf aan."
+    afsluit_titel: "Klaar met het gesprek? Zet je stappen in een tabel"
+    afsluit_tekst: "Heeft Copilot genoeg gevraagd, of heb je zelf genoeg verteld? Plak dan deze prompt in hetzelfde gesprek. De tabel gebruik je in deel 3."
+    afsluit_prompt: "Zet de stappen die we hebben besproken in een tabel met 3 kolommen: Stap (wat ik doe), Gedoe (waar het stokt) en Kans met Copilot (hoog of laag, met een korte reden). Alleen stappen die ik zelf noemde, voeg er geen toe. Maximaal 6 woorden per vakje. Geef alleen de tabel."
     hulp_titel: "Loopt het gesprek met Copilot anders dan verwacht?"
     hulp_tekst: "Kopieer de prompt die bij jouw situatie past en plak hem in je gesprek met Copilot. Ga daarna verder met het interview."
     hulp:
@@ -134,17 +142,14 @@ stappen:
     opdelen_prompt: "Mijn stap is: {stap}. Hij is te groot om in 1 keer met Copilot te proberen. Deel alleen deze stap op in 3 tot 5 kleinere stappen. Maximaal 6 woorden per stap. Geef alleen de lijst."
     idee_label: "Kan je stap niet in Copilot, bijvoorbeeld omdat de gegevens in {extern} staan of er een koppeling tussen systemen nodig is? Schrijf hem op als idee voor het AI CoE. (optioneel)"
 
-  wacht:
-    titel: "Wacht op {trainer}"
-    tekst: "We horen kort welke stappen jullie kozen. Ga pas verder als {trainer} het zegt."
-    tip: "Klaar en tijd over? Lees je 3 punten nog 1 keer. Zijn ze concreet genoeg om de uitkomst straks aan te toetsen?"
-
   eerste:
     titel: "Je eerste resultaat"
     tijd: 15
     intro: "Probeer je stap nu echt, in Copilot. Je 3 punten uit deel 3 staan al klaar."
     tool_label: "In welke tool probeer je deze stap?"
-    tool_opties: ["Copilot"]  # {extern} heeft nog geen AI
+    # {extern} heeft nog geen AI. Met 1 tool toont de app geen keuze, tool_hulp en bronnen_tip.extern.
+    # Komt er AI in {extern}, zet die dan bij tool_opties. Dan worden die teksten weer zichtbaar.
+    tool_opties: ["Copilot"]
     tool_hulp: "Staan de gegevens die je nodig hebt in {extern}? Dan doe je de stap daar, met de AI van {extern}. Anders doe je hem in Copilot."
     punten_label: "Mijn 3 punten (uit deel 3, pas aan als dat nodig is)"
     waarom: "Copilot vraagt eerst wat ontbreekt en zegt aan het eind wat het aannam, zodat jij weet wat je moet controleren."
@@ -165,6 +170,7 @@ stappen:
     klantregel: "Gaat de tekst naar een medewerker of manager? Lees hem helemaal en check de gegevens tegen het beleid of het dossier. Een tekst van AI gaat nooit naar een ander zonder dat jij hem hebt gelezen."
     bijsturen_titel: "Niet goed genoeg? Stuur bij in 1 zin"
     bijsturen_tip: "Verander steeds 1 ding en vergelijk met het vorige antwoord. Is het beter?"
+    bijsturen_tekst: "Vul de [haakjes] in voordat je de prompt in Copilot plakt."
     bijsturen:
       - label: "Te algemeen"
         prompt: "Maak het specifieker voor [situatie]."
@@ -188,7 +194,7 @@ stappen:
       - "Mag het? Input en output veilig"
     scores: ["Bruikbaar", "Deels bruikbaar", "Niet bruikbaar"]
     herstel_label: "Wat moest je zelf nog doen voordat het bruikbaar was?"
-    teams: "Mijn stap: {stap}. Tool: {tool}. Score: {score}. Wat ik nog moest doen: {herstel}"
+    teams: "Mijn stap: {stap}. Score: {score}. Wat ik nog moest doen: {herstel}"
 
   plan:
     titel: "Je plan"
@@ -198,4 +204,4 @@ stappen:
     tests:
       - "Test 1: dag en tijd"
       - "Test 2: dag en tijd"
-    afsluiting: "Zet je pdf in de map Kickoff in het Teams-kanaal. Wacht daarna op {trainer} voor de afsluiting."
+    afsluiting: "Zet je pdf in de map Kickoff in het Teams-kanaal."

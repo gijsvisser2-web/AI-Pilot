@@ -71,7 +71,7 @@ st.set_page_config(page_title=C["titel"], page_icon="📦", layout="centered")
 ss = st.session_state
 ss.setdefault("stap", 0)
 ss.setdefault("code1", False)
-ss.setdefault("code2", False)
+ss.setdefault("code2", not S.get("wacht"))  # geen wacht in de yaml: geen wachtpagina, deelnemers gaan door
 
 
 # ---------- hulpfuncties ----------
@@ -297,6 +297,8 @@ def maak_pdf():
 
     kop("1. Mijn resultaat")
     tekst("Functie: " + ss.get("functie", "") + ", afdeling: " + ss.get("afdeling", ""))
+    if ss.get("pijn", "").strip():
+        tekst("Pijn of kans: " + ss.get("pijn", ""))
     tekst(ss.get("resultaat", ""))
     kop("2. Mijn stappen (tabel uit Copilot)")
     tabel(ss.get("tabel", ""))
@@ -330,7 +332,8 @@ def eerste_prompt():
 
 def gebruikte_prompts():
     return [
-        ("Interview", vul_in(S["interview"]["prompt"], resultaat=ss.get("resultaat", ""))),
+        ("Interview", vul_in(S["interview"]["prompt"], resultaat=ss.get("resultaat", ""), pijn=ss.get("pijn", ""))),
+        *([("Stappen in een tabel", S["interview"]["afsluit_prompt"])] if S["interview"].get("afsluit_prompt") else []),
         ("Eerste resultaat", eerste_prompt()),
     ]
 
@@ -339,6 +342,7 @@ def samenvatting():
     tests = "; ".join(ss.get(f"test{i}", "") for i in range(1, len(S["plan"]["tests"]) + 1))
     return "\n".join(
         [
+            *([f"Pijn of kans: {ss.get('pijn', '')}"] if ss.get("pijn", "").strip() else []),
             f"Resultaat: {ss.get('resultaat', '')}",
             f"Gekozen stap: {ss.get('stap_keuze', '')}",
             f"Dit moet erin staan: {ss.get('punten', '')}",
@@ -404,6 +408,19 @@ elif ss.stap == 1:
     st.title(s["titel"])
     tijd(s["tijd"])
     st.write(s["intro"])
+    pijn = True  # zonder pijn_label in de yaml: meteen het resultaat, zoals eerst
+    if s.get("pijn_label"):
+        st.markdown(f"#### {s.get('pijn_titel', 'a. Pijn of kans')}")
+        pijn = bewaar_tekst(s["pijn_label"], "pijn", area=True)
+        if s.get("ervaren"):
+            st.caption("💡 " + s["ervaren"])
+        if not pijn:
+            st.caption(s.get("pijn_wacht", "Vul eerst je pijn of kans in. Klik daarna buiten het vak."))
+            navigatie(False, s.get("pijn_fout", "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."))
+            st.stop()
+        st.markdown(f"#### {s.get('resultaat_titel', 'b. Je resultaat')}")
+        if s.get("resultaat_waarom"):
+            st.caption(s["resultaat_waarom"])
     if s.get("goed_kort"):
         st.info(s["goed_kort"])
     else:
@@ -414,6 +431,8 @@ elif ss.stap == 1:
     c.markdown(f"**:orange[{s.get('demos_titel', 'Andere voorbeelden')}]**\n" + "\n".join(f"- {x}" for x in s["demos"]))
     if s.get("beter_waarom"):
         st.caption(s["beter_waarom"])
+    if s.get("ervaren") and not s.get("pijn_label"):
+        st.caption("💡 " + s["ervaren"])
     res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True)
     with st.expander("🔎 " + s["weet_niet_titel"]):
         st.write(s["weet_niet_tekst"])
@@ -426,16 +445,22 @@ elif ss.stap == 2:
     st.title(s["titel"])
     tijd(s["tijd"])
     st.write(s["intro"])
-    prompt(vul_in(s["prompt"], resultaat=ss.get("resultaat", "")))
+    prompt(vul_in(s["prompt"], resultaat=ss.get("resultaat", ""), pijn=ss.get("pijn", "")))
     if s.get("opbouw"):
         st.caption(s["opbouw"])
     waarom(s)
+    if s.get("regie"):
+        st.markdown(f"**{s.get('regie_titel', 'Zo houd je de regie')}**\n" + "\n".join(f"- {x}" for x in s["regie"]))
     st.warning(s["waarschuwing"])
     with st.expander(s.get("hulp_titel", "Loopt het gesprek met Copilot anders dan verwacht?")):
         st.info(s.get("hulp_tekst", "Kopieer de prompt die bij jouw situatie past en plak hem in je gesprek met Copilot. Ga daarna verder met het interview.") + " " + KOPIEER_UITLEG)
         for h in s["hulp"]:
             prompt(h["prompt"], h["label"], uitleg=False)
         st.caption(s["terug_tip"])
+    if s.get("afsluit_prompt"):
+        st.markdown(f"#### {s.get('afsluit_titel', 'Klaar met het gesprek?')}")
+        st.write(s.get("afsluit_tekst", ""))
+        prompt(s["afsluit_prompt"])
     navigatie()
 
 elif ss.stap == 3:
@@ -525,9 +550,9 @@ elif ss.stap == 4:
     st.warning(s["bronnen_tip"]["extern" if is_extern(tool) else "copilot"])
     st.error(s["klantregel"])
     with st.expander(s["bijsturen_titel"]):
-        st.caption(s["bijsturen_tip"])
+        st.info(s["bijsturen_tip"] + " " + s.get("bijsturen_tekst", "Vul de [haakjes] in voordat je plakt.") + " " + KOPIEER_UITLEG)
         for h in s["bijsturen"]:
-            prompt(h["prompt"], h["label"], plak)
+            prompt(h["prompt"], h["label"], uitleg=False)
     bewaar_tekst(s["bijsturing_label"], "bijsturing", area=True)
     st.subheader("Controleer de uitkomst")
     vet(s["controle_intro"])
@@ -537,7 +562,10 @@ elif ss.stap == 4:
     herstel = bewaar_tekst(s["herstel_label"], "herstel", area=True)
     if keuze and herstel:
         deel_in_teams(vul_in(s["teams"], stap=ss.get("stap_keuze", ""), tool=tool or "", score=keuze.lower(), herstel=herstel))
-    navigatie(bool(tool) and bool(punten) and bool(keuze) and bool(herstel), "Kies je tool, kies een score en vul in wat je zelf nog moest doen.")
+    navigatie(
+        bool(tool) and bool(punten) and bool(keuze) and bool(herstel),
+        ("Kies je tool, kies" if len(s["tool_opties"]) > 1 else "Kies") + " een score en vul in wat je zelf nog moest doen.",
+    )
 
 elif ss.stap == 5:
     s = S["plan"]
