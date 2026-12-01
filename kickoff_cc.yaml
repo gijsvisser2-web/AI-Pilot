@@ -1,0 +1,42 @@
+# Kickoff Customer Care. Laadt zonder ?pilot= en met ?pilot=cc.
+# Alleen wat voor Customer Care anders is dan kickoff_basis.yaml. De rest komt uit de basis.
+
+pilot: "AI-pilot Customer Care"
+extern: "Salesforce"
+trainer: "de trainer"
+dataregel: "Je mag gegevens gebruiken waar je zelf bij kunt, ook klantgegevens. Maar haal geen gegevens van de ene applicatie naar de andere: wat in {extern} staat, zet je niet in Copilot, en andersom. Twijfel je? Vraag het AI CoE."
+
+zijbalk_waarschuwingen:
+  - "Ververs deze pagina niet. Dan ben je je invoer kwijt."
+  - "Geen klantgegevens in deze app."
+  - "Geen gegevens uit {extern} in Copilot."
+
+start:
+  functie_label: "Mijn functie (bijvoorbeeld: medewerker klantenservice, specialist schade, teamleider)"
+  afdeling_label: "Mijn afdeling of team (bijvoorbeeld: Customer Care, Finance, HR)"
+  afdeling_standaard: "Customer Care"
+
+stappen:
+  resultaat:
+    te_groot: "Klantvragen beantwoorden"
+    beter: "Antwoord op een vraag over een vertraagd internationaal pakket"
+    demos:
+      - "Een mail aan Insurance opstellen met alle gegevens van een schadegeval"
+      - "Een brief van een klant samenvatten en 3 mogelijke reacties voorstellen"
+    weet_niet_prompt: "Bekijk alleen mijn agenda van de afgelopen 2 weken, niet mijn mailbox. Stel me daarna 3 vragen, 1 tegelijk, over werk dat ik regelmatig maak. Geef dan 5 resultaten die ik regelmatig oplever, zoals antwoorden, overzichten of updates. Geef per resultaat: wat het is, voor wie, en hoe vaak ongeveer. Noem geen klantgegevens. Geef alleen een tabel."
+
+  interview:
+    waarschuwing: "Vraagt Copilot naar een klant of een klantnummer? Antwoord in algemene woorden: \"een klant met een vraag over een pakket\"."
+
+  kies:
+    stap_hulp: "Beschrijf in woorden wat je in deze stap doet, niet het nummer uit de tabel. Bijvoorbeeld: \"De voorgeschiedenis van een klant samenvatten voor mijn antwoord.\""
+    punten_hulp: "Bedenk 3 dingen die in de uitkomst moeten staan om deze stap bruikbaar te maken. Zo kun je straks controleren of Copilot een goed resultaat oplevert. Bij een schadegeval kan dat zijn: het schadebedrag, de datum van verzending en een vraag om bewijs. Lukt het niet om 3 punten te noemen? Dan is je stap waarschijnlijk te groot."
+
+  eerste:
+    # Salesforce heeft eigen AI (Coworker), daarom 2 tools.
+    tool_opties: ["Copilot", "{extern}"]
+    intro: "Probeer je stap nu echt, in de tool die bij je stap past. Je 3 punten uit deel 3 staan al klaar."
+    bronnen_tip:
+      extern: "Werk in {extern} alleen met de case waar je nu mee bezig bent. Kopieer niets uit {extern} naar Copilot of naar deze app."
+    klantregel: "Gaat de tekst naar een klant? Lees hem helemaal en check de gegevens tegen de case. Een tekst van AI gaat nooit naar een klant zonder dat jij hem hebt gelezen."
+    teams: "Mijn stap: {stap}. Tool: {tool}. Score: {score}. Wat ik nog moest doen: {herstel}"
