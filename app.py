@@ -456,9 +456,9 @@ elif ss.stap == 1:
     with st.expander("🔎 " + s["weet_niet_titel"]):
         st.write(s["weet_niet_tekst"])
         prompt(s["weet_niet_prompt"])
-    if res and s.get("resultaat_klaar"):
-        st.success(s["resultaat_klaar"])
     st.info(f"{s['extern_tekst']}\n\n🔒 **Mag het?** {C['dataregel']}")
+    if res and s.get("resultaat_klaar"):  # direct boven Volgende: het laatste wat een scanner leest
+        st.success(s["resultaat_klaar"])
     navigatie(bool(res), "Vul in wat je oplevert, en voor wie.")
 
 elif ss.stap == 2:
