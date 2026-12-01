@@ -1,0 +1,122 @@
+# Sessie 2 Customer Care. Laadt zonder ?pilot= en met ?pilot=cc.
+# Blok "tools": deelnemers kiezen Copilot of Salesforce (Coworker). Bij Salesforce gebruikt de app de teksten met _sf.
+# Alleen wat anders is dan sessie2_basis.yaml. De rest komt uit de basis.
+
+gegevens: klantgegevens
+pilot: AI-pilot Customer Care
+codewoorden:
+  start: WERKWIJZE
+  verder: VERSIE
+zijbalk_waarschuwingen:
+- Ververs deze pagina niet. Dan ben je je invoer kwijt.
+- Geen klantgegevens in deze app of in Copilot. Klantgegevens blijven in Salesforce.
+tools:
+  vraag: Waar doe je deze stap straks in je werk?
+  opties:
+  - Copilot
+  - Salesforce (Coworker)
+  hulp: Heb je klant- of casegegevens nodig? Dan Salesforce. Anders Copilot. Je werkwijze ontwerp en schrijf je altijd in Copilot, zonder klantgegevens. Bij Salesforce test je hem daarna in Coworker.
+  plak:
+  - Copilot Chat
+  - Coworker in Salesforce
+start:
+  functie_label: 'Mijn functie (bijvoorbeeld: medewerker klantenservice, specialist schade, teamleider)'
+  afdeling_label: 'Mijn afdeling of team (bijvoorbeeld: Customer Care, Finance, HR)'
+  afdeling_standaard: Customer Care
+stappen:
+  tests:
+    stap_hulp: 'Schrijf wat je doet, niet het nummer. Niet: "Stap 2". Wel: "De voorgeschiedenis van een klant samenvatten voor mijn antwoord".'
+    agent_hulp_sf: 'Heb je al een agent? Beschrijf de stap die je agent doet, niet "mijn agent". Doet hij meerdere stappen? Kies de stap waar je hem het minst vertrouwt. Die ga je vandaag breken. Kies hieronder waar je agent draait: Copilot of Salesforce. Elke keer dat je hem op echt werk gebruikte, telt als test.'
+    check_te_breed: 'Te breed: "Klantvragen afhandelen". Dat is een heel proces.'
+    check_concreet: 'Concreet: "Een klantvraag over een vertraagd pakket samenvatten in 3 regels, als start voor mijn antwoord". 1 handeling, 1 bron, en je weet wanneer je klaar bent.'
+    oplevert_hulp: 'Alleen het resultaat van deze ene stap, niet het eindresultaat van je hele werk. Bijvoorbeeld: "een overzicht van eerdere afspraken, voor mijn coachgesprek".'
+    verder_opties:
+    - 'Doorgaan: mijn stap werkt, ik maak er een vaste werkwijze van'
+    - 'Aanpassen: mijn stap werkt deels, ik maak hem kleiner of anders'
+    - 'Andere stap: deze stap past niet, ik kies een andere uit mijn tabel'
+    - 'Doorverwijzen: mijn stap kan niet in Copilot of Coworker, er is een koppeling met een ander systeem nodig'
+  ontwerp:
+    prompt_sf: 'Ik werk als {functie} bij {afdeling} van PostNL. Ik wil van deze stap een vaste werkwijze maken: {stap}. Dit moet het opleveren: {oplevert}. Zo gingen mijn tests: {tests}. Ik gebruik de instructie straks in Coworker, de AI in Salesforce, bij een echte case.
+
+
+      Interview me. Stel 1 vraag tegelijk en zet erbij welke vraag het is, bijvoorbeeld "Vraag 2 van maximaal 5". Geef bij elke vraag een kort voorbeeld van een antwoord. Bouw voort op mijn antwoorden.
+
+
+      Onderwerpen: wat de stap oplevert en voor wie, welke gegevens uit de case ik elke keer nodig heb, wat Coworker moet doen en in welke volgorde, en hoe het resultaat eruit moet zien. Vraag ook of een deel van deze stap beter een vaste regel is (altijd hetzelfde, zonder afweging) dan werk voor AI.
+
+
+      Noem geen klantgegevens. Vraag niet naar tijd.
+
+
+      Geef na maximaal 5 vragen alleen een overzicht met 4 kopjes: Doel, Context, Actie, Verwachting. Maximaal 2 regels per kopje. Gebruik alleen wat ik zei.'
+    waarschuwing: 'Vraagt Copilot naar een klant? Antwoord in algemene woorden: "een klant met een vraag over een pakket".'
+  instructie:
+    coach_prompt_sf: 'Kijk als coach mee naar mijn instructie voor Coworker, de AI in Salesforce. Voer de instructie niet uit.
+
+
+      Mijn stap: {stap}.
+
+
+      Mijn instructie:
+
+      {instructie}
+
+
+      Lees hem alsof je een nieuwe collega bent die mijn werk niet kent. Wat ontbreekt of is onduidelijk? Kijk naar Doel, Context, Actie en Verwachting. Noem maximaal 3 punten, het belangrijkste eerst. Geef bij elk punt een vraag die ik mezelf kan stellen. Schrijf geen nieuwe versie. Ik pas hem zelf aan. Noem geen klantgegevens.'
+    velden:
+      doel: 'Doel: wat lever je op, en voor wie? Bijvoorbeeld: "een concept voor een klantantwoord, dat ik zelf naar de klant stuur"'
+      input: 'Context: wat geef je Copilot elke keer mee, en waar komt het vandaan? Bijvoorbeeld: "de vraag van de klant in algemene woorden, en de werkinstructie over vertraagde pakketten"'
+      output: 'Verwachting: hoe ziet het resultaat eruit? Lengte, opbouw en toon. Bijvoorbeeld: "maximaal 8 regels, je-vorm, vriendelijk, sluit af met wat de klant nu kan doen"'
+    velden_sf:
+      doel: 'Doel: wat lever je op, en voor wie? Bijvoorbeeld: "een samenvatting van de case, voor mijn collega die hem overneemt"'
+      input: 'Context: welke gegevens uit de case moet Coworker gebruiken? Bijvoorbeeld: "de laatste 3 contactmomenten en de status van de zending"'
+      aanpak: 'Actie: wat moet Coworker doen, en in welke volgorde? Zet elke stap op een nieuwe regel. Bijvoorbeeld: "1. Zet de contactmomenten op volgorde. 2. Noem wat is afgesproken. 3. Noem wat nog openstaat."'
+      output: 'Verwachting: hoe ziet het resultaat eruit? Lengte, opbouw en toon. Bijvoorbeeld: "maximaal 6 regels, met kopjes Afspraken en Open"'
+    sjabloon_sf: 'Ik werk als {functie} bij {afdeling} van PostNL. Doel: {doel}. Context, gebruik uit deze case: {input}. Actie: {aanpak}. Verwachting: {output}. Gebruik alleen gegevens die in de case staan. Verzin geen gegevens. Ontbreekt er informatie? Zeg dan wat er ontbreekt. Benoem aan het eind je aannames en wat ik zelf moet controleren.'
+    kleuren:
+    - 'Groen: data binnen Copilot waar ik zelf bij kan, ook informatie over collega''s. Geen klantgegevens.'
+    - 'Oranje: ik twijfel'
+    - 'Rood: klantgegevens, of data van buiten Copilot'
+    kleuren_sf:
+    - 'Groen: ik test in Coworker, op de case waar ik mee bezig ben. In Copilot gebruik ik geen klantgegevens.'
+    - 'Oranje: ik twijfel'
+    - 'Rood: ik wil klantgegevens in Copilot gebruiken'
+    rood_sf: Niet in Copilot. Klantgegevens blijven in Salesforce. Test met Coworker op de case, of laat Copilot een verzonnen voorbeeld maken.
+    verzonnen_prompt: 'Maak 1 verzonnen voorbeeld van [soort input, bijvoorbeeld: een klantmail over een beschadigd pakket] voor mijn werk als {functie} bij {afdeling}. Gebruik geen echte namen, adressen, telefoonnummers of zendingnummers. Maak het realistisch, maar duidelijk verzonnen.'
+  wacht:
+    tekst: Na de pauze geeft Gijs het codewoord voor de volgende stap.
+    tip_sf: Wil je niet wachten? Open Coworker bij een case en plak je instructie. Kijk wat er gebeurt.
+  test:
+    stap1_tekst_sf: Kies 1 gewone case in Salesforce waar je stap bij voorkomt, bijvoorbeeld een case waar je nu mee bezig bent. Die case is je input. Niet de moeilijkste. Die komt in stap 5.
+    stap3_titel_sf: c. Plak je instructie in Coworker
+    stap3_tekst_sf: Open Coworker bij je case. Plak je instructie.
+    waarom_sf: Waarom zo? Coworker kent je gesprekken in Copilot niet. Zo test je of je instructie op zichzelf werkt, zoals straks in je echte werk.
+    waarschuwing: Geen klantgegevens in Copilot. Maak het algemeen of verzin een voorbeeld dat erop lijkt.
+    waarschuwing_sf: Werk in Coworker alleen met de case waar je nu mee bezig bent. Kopieer niets uit de case naar Copilot of naar deze app.
+    klantregel: Gaat de tekst naar een klant? Lees hem helemaal en check de gegevens tegen de case. Een tekst van AI gaat nooit naar een klant zonder dat jij hem hebt gelezen.
+  breek:
+    stap1_titel_sf: 'a. Laat Copilot meedenken: wat maakt een case lastig?'
+    stap1_tekst_sf: Kopieer de prompt en plak hem in Copilot. Copilot noemt 3 soorten lastige cases, zonder gegevens, en zegt bij elk wat een goed antwoord zou doen.
+    prompt_sf: 'Dit is mijn instructie: {instructie}
+
+
+      Ik werk als {functie} bij {afdeling} van PostNL. Ik gebruik deze instructie in Coworker, bij echte cases in Salesforce. Noem 3 soorten cases waarbij deze instructie kan mislukken: 1 die onvolledig is, 1 die afwijkt van normaal, en 1 waarbij het goede antwoord is "dat weet ik niet" of "dat mag niet". Beschrijf ze in algemene woorden, zonder gegevens. Zet bij elk soort in 1 zin wat een goed antwoord zou doen. Geef alleen de 3 soorten.'
+    stap2_tekst_sf: 'Kies 1 soort en zoek in Salesforce een echte case die daarop lijkt. Neem over wat een goed antwoord zou doen: daar meet je straks tegen.'
+    stap3_titel_sf: c. Plak je instructie in Coworker, bij die case
+    stap3_tekst_sf: Open Coworker bij de lastige case. Plak je instructie.
+    hulp_opties_sf:
+    - Echte case, Copilot hielp bedenken wat lastig is
+    - Echte case, zelf bedacht
+  verander:
+    stap3_tekst_sf: Open Coworker bij dezelfde lastige case. Plak versie 0.2. Zo zie je of jouw aanpassing het verschil maakt.
+  bewaar:
+    veilig:
+    - Welke data gaat erin? Alleen data binnen Copilot, geen klantgegevens
+    - Wie krijgt toegang als ik dit deel? Dat weet ik. Ik deel de instructie, niet de uitkomsten met informatie over collega's
+    - Gaat er output naar buiten zonder dat ik kijk? Nee
+    veilig_sf:
+    - Welke data gaat erin? Klantgegevens alleen in Coworker, niet in Copilot
+    - Wie krijgt toegang als ik dit deel? Dat weet ik
+    - Gaat er output naar een klant zonder dat ik hem heb gelezen en tegen de case heb gecheckt? Nee
+    als_label: 'Als ... (een moment in je werk, bijvoorbeeld: als er een schadeclaim binnenkomt)'
+    agent_sf: 'Werk je in Coworker? Daar mag je van je instructie een agent maken. Dezelfde regel geldt: pas na 3 goede tests, en eerst de veiligheidscheck. Vraag Gijs hoe het in Coworker werkt.'

@@ -12,3 +12,10 @@ Pilot copilot
 3. Open de app met `?pilot=<afdeling>`.
 
 `app.py` hoeft hiervoor niet te veranderen.
+
+## Sessie 2 (sessie2.py)
+Zelfde opbouw als de kickoff.
+- `sessie2_basis.yaml`: de route, prompts en uitleg.
+- `sessie2_<afdeling>.yaml`: alleen wat per afdeling verschilt. `gegevens` vult `{gegevens}` in, bijvoorbeeld "klantgegevens".
+- Heeft het systeem van de afdeling eigen AI? Zet dan een blok `tools` en de teksten met `_sf` in het afdelingsbestand. Zie `sessie2_cc.yaml`.
+- Nieuwe afdeling: kopieer `sessie2_hr.yaml` en vervang de voorbeelden.
