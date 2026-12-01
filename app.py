@@ -438,11 +438,13 @@ elif ss.stap == 1:
             navigatie(False, s.get("pijn_fout", "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."))
             st.stop()
         if s.get("pijn_klaar"):
-            st.success(s["pijn_klaar"])
+            st.markdown(s["pijn_klaar"])
     if s.get("resultaat_uitleg"):
         st.write(s["resultaat_uitleg"])
     if s.get("resultaat_waarom"):
-        st.info(s["resultaat_waarom"])
+        st.markdown(s["resultaat_waarom"])
+    if s.get("te_groot_hint"):
+        st.write(s["te_groot_hint"])
     if s.get("goed_kort"):
         st.info(s["goed_kort"])
     elif s.get("goed_resultaat"):
@@ -455,7 +457,11 @@ elif ss.stap == 1:
         st.caption(s["beter_waarom"])
     if s.get("ervaren") and not (s.get("pijn_label") or s.get("pijn_balk")):
         st.caption("💡 " + s["ervaren"])
-    res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True)
+    if s.get("resultaat_vraag"):  # begeleidende tekst in plaats van een kopje boven het veld
+        st.write(s["resultaat_vraag"])
+        res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True, label_visibility="collapsed")
+    else:
+        res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True)
     with st.expander("🔎 " + s["weet_niet_titel"]):
         st.write(s["weet_niet_tekst"])
         prompt(s["weet_niet_prompt"])

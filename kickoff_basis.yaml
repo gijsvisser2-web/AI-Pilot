@@ -52,15 +52,17 @@ stappen:
     # Geen pijn_label: het veld heeft geen eigen kopje, de blauwe balk erboven zegt wat je invult.
     pijn_wacht: "Klik na het invullen buiten het vak."
     pijn_fout: "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."
-    pijn_klaar: "**Top, je hebt een vertrekpunt.** Nu maak je het concreet: wat lever je in die situatie op, en voor wie?"
-    resultaat_uitleg: "Dat noemen we je resultaat. Het mag klein zijn: informatie verzamelen voor een gesprek, een analyse van 3 voorstellen, een brief of een user story."
-    resultaat_waarom: "**Waarom een resultaat?** Waar je tegenaan loopt is vaak breed. Een resultaat is iets wat je maakt, voor iemand. Daarin zie je welke stappen je zet. En straks kun je checken of Copilot echt helpt. Voelt dit lastig of als een omweg? Dat is normaal. Dit is het denkwerk van vandaag."
+    pijn_klaar: "**Top, je hebt een vertrekpunt.**"
+    resultaat_uitleg: "Nu maak je het concreet. Copilot werkt het best als je precies zegt wat je wilt hebben. Vraag je iets vaags, dan krijg je iets algemeens terug. Daarom maak je van je vertrekpunt een resultaat: iets wat je maakt, voor iemand."
+    resultaat_waarom: "**Waarom een resultaat?**\n- Je ziet welke stappen je zet om het te maken. In deel 2 zoekt Copilot met je mee.\n- Je weet wanneer het goed is. Zo kun je straks checken of Copilot echt helpt.\n\nVoelt dit lastig of als een omweg? Dat is normaal. Dit is het denkwerk van vandaag."
+    te_groot_hint: "Wat we vaak zien: een resultaat dat te groot is. Kijk naar de voorbeelden hieronder."
     te_groot: "Vragen van collega's beantwoorden"
     beter: "Antwoord op de vraag die collega's het vaakst stellen over een vaste regel of werkwijze"
     demos:
       - "Een verslag maken van de notities van een overleg"
       - "Een nieuw document samenvatten in 5 vragen en antwoorden voor je team"
-    resultaat_label: "Wat lever je op, en voor wie?"
+    resultaat_vraag: "Schrijf hieronder wat je oplevert, en voor wie."
+    resultaat_label: "Wat lever je op, en voor wie?"  # niet zichtbaar als resultaat_vraag er staat
     resultaat_klaar: "**Mooi.** Klik op Volgende. In deel 2 laat je Copilot je interviewen over dit resultaat."
     extern_tekst: "Werk je vooral in {extern}? Dan mag je resultaat daar ook over gaan. Je onderzoekt het in Copilot, zonder gegevens uit {extern}."
     weet_niet_titel: "Weet je niet wat je kiest? Laat Copilot je agenda bekijken"
