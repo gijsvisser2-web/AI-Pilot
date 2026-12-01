@@ -6,7 +6,7 @@
 # {dataregel} wordt overal vervangen door de tekst van dataregel hieronder.
 # {trainer} wordt overal vervangen door de naam bij trainer hieronder.
 # Geen wacht: in dit bestand. Daardoor slaat de app de wachtpagina voor deel 4 over.
-# In prompts vult de app {functie}, {afdeling}, {resultaat}, {stap}, {oplevert} en {punten} in.
+# In prompts vult de app {functie}, {afdeling}, {pijn}, {resultaat}, {stap}, {oplevert} en {punten} in.
 
 titel: "Van resultaat naar taak"
 pilot: "AI-pilot HR"
@@ -41,7 +41,13 @@ stappen:
   resultaat:
     titel: "Je resultaat"
     tijd: 5
-    intro: "Denk aan je dagelijkse werk. Waar loop je regelmatig tegenaan? Of wat zou je graag sneller, beter of makkelijker willen doen? Maak daar daarna een concreet resultaat van."
+    intro: "Je begint bij wat je in je werk merkt. Daarna maak je er een concreet resultaat van."
+    pijn_titel: "a. Pijn of kans"
+    pijn_label: "Waar loop je regelmatig tegenaan? Of wat zou je graag sneller, beter of makkelijker doen?"
+    pijn_wacht: "Klik na het invullen buiten het vak. Dan verschijnt de volgende vraag."
+    pijn_fout: "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."
+    resultaat_titel: "b. Je resultaat"
+    resultaat_waarom: "Waarom een resultaat? Een pijn of kans is vaak breed. Een resultaat maakt het concreet: iets dat je oplevert, voor iemand. Daarin zie je de stappen, en straks kun je toetsen of Copilot echt helpt. Dit voelt soms lastig, of als een omweg. Dat is normaal. Van een gevoel naar iets concreets gaan is precies het denkwerk van deze oefening."
     goed_kort: "Een goed resultaat is concreet, komt regelmatig terug en kost je nu tijd of moeite."
     goed_resultaat:
       - "komt regelmatig terug, of is steeds hetzelfde soort werk"
@@ -71,7 +77,7 @@ stappen:
       - "Vertel hoe het de laatste keer echt ging."
       - "Snap je een vraag niet? Vraag om uitleg."
       - "Gaat het gesprek de verkeerde kant op? Stuur Copilot bij."
-    prompt: "Ik wil onderzoeken hoe ik dit resultaat maak en waar AI mij kan helpen: {resultaat}. Interview me hierover. Stel steeds 1 vraag tegelijk."
+    prompt: "Ik wil onderzoeken hoe ik dit resultaat maak en waar AI mij kan helpen: {resultaat}. Aanleiding: {pijn}. Interview me hierover. Stel steeds 1 vraag tegelijk."
     waarschuwing: "Vraagt Copilot naar een medewerker, een naam of een personeelsnummer? Antwoord in algemene woorden: \"een medewerker met een vraag over verlof\"."
     terug_tip: "Wil je toch een ander resultaat? Ga terug naar deel 1 en pas het aan. De prompts passen zich vanzelf aan."
     afsluit_titel: "Klaar met het gesprek? Zet je stappen in een tabel"
