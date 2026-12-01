@@ -41,15 +41,15 @@ start:
 
 stappen:
   resultaat:
-    titel: "Je resultaat"
+    titel: "Waar kan Copilot jou helpen?"
+    zijbalk: "Waar helpt Copilot?"
     tijd: 5
     # Deel 1 neemt de deelnemer mee in 2 vragen. De 2e vraag verschijnt pas als de 1e is ingevuld.
     # Blauwe balken (_balk, _waarom): wat je nu doet en waarom. Groene balken (_klaar): goed zo, dit komt hierna.
     # Wie alleen de balken leest, moet de hele route meekrijgen.
-    intro: "Vandaag begin je bij je werk, niet bij AI. Ook als je Copilot al dagelijks gebruikt of al meerdere agents hebt gebouwd. In dit deel bepaal je waar je mee aan de slag gaat. Dat doe je met 2 vragen. Je antwoord neem je daarna mee naar Copilot."
-    pijn_balk: "**Eerst: wat merk je in je werk of binnen jouw team?** Denk aan iets dat steeds terugkomt en jou of jouw team tijd of moeite kost. Of iets dat je graag sneller of beter zou doen. 1 zin is genoeg."
-    pijn_label: "Waar loop je tegenaan, of wat wil je beter doen?"
-    ervaren: "Heb je al een AI-idee of een agent? Begin daar gerust mee. In de volgende vraag zoek je het resultaat erachter."
+    intro: "Vandaag ontdek je hoe Copilot je helpt in je dagelijkse werk. Heb je al een idee, een usecase of een agent? Top, schrijf het hieronder op. In de vraag daarna zoek je het resultaat erachter. Nog geen idee? Geen probleem. De app helpt je op weg.\n\nGebruik je Copilot al dagelijks of heb je al meerdere agents gebouwd? Kijk dan juist kritisch: waar wil je echt iets verbeteren, en voegt Copilot daar iets toe?\n\nIn dit deel bepaal je waar je mee aan de slag gaat. Dat doe je met 2 vragen. Je antwoord neem je daarna mee naar Copilot."
+    pijn_balk: "**Eerst: wat wil je in je werk of in je team sneller of makkelijker doen?** Denk aan iets dat steeds terugkomt en jou of je team veel tijd of moeite kost. Schrijf het in 1 zin hieronder op."
+    # Geen pijn_label: het veld heeft geen eigen kopje, de blauwe balk erboven zegt wat je invult.
     pijn_wacht: "Klik na het invullen buiten het vak."
     pijn_fout: "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."
     pijn_klaar: "**Top, je hebt een vertrekpunt.** Nu maak je het concreet: wat lever je in die situatie op, en voor wie?"
