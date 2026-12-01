@@ -1,7 +1,8 @@
 """Kickoff-route AI-pilot: van resultaat naar taak.
 
-Alle teksten, prompts en codewoorden staan in inhoud.yaml (of inhoud_<pilot>.yaml).
-Kies een andere pilot met ?pilot=<naam> achter de link, bijvoorbeeld ?pilot=hr.
+Alle teksten en prompts staan in kickoff_basis.yaml. Per afdeling legt kickoff_<afdeling>.yaml
+daar alleen de verschillen overheen, vooral voorbeelden. Kies de afdeling met ?pilot=<naam>
+achter de link, bijvoorbeeld ?pilot=hr. Zonder ?pilot= laadt de app cc.
 De app slaat niets op. Invoer blijft alleen in de sessie van de deelnemer.
 """
 import re
@@ -17,18 +18,28 @@ from fpdf import FPDF
 MAP = Path(__file__).parent
 EXTERN_STANDAARD = "een externe applicatie"
 TRAINER_STANDAARD = "Gijs"
+STANDAARD_PILOT = "cc"  # zonder ?pilot= in de link
 
 
 # ---------- inhoud laden ----------
 def kies_bestand():
-    """inhoud_<pilot>.yaml als ?pilot=<pilot> in de link staat en het bestand bestaat, anders inhoud.yaml."""
+    """kickoff_<pilot>.yaml als ?pilot=<pilot> in de link staat en het bestand bestaat, anders kickoff_cc.yaml.
+    Bestaat het afdelingsbestand niet, dan alleen de basis."""
     try:
         pilot = str(st.query_params.get("pilot", ""))
     except Exception:
         pilot = ""
-    pilot = re.sub(r"[^a-z0-9_]", "", pilot.lower())
-    bestand = MAP / f"inhoud_{pilot}.yaml"
-    return bestand if pilot and bestand.exists() else MAP / "inhoud.yaml"
+    pilot = re.sub(r"[^a-z0-9_]", "", pilot.lower()) or STANDAARD_PILOT
+    bestand = MAP / f"kickoff_{pilot}.yaml"
+    return bestand if pilot != "basis" and bestand.exists() else None
+
+
+def leg_over(basis, afdeling):
+    """Legt het afdelingsbestand over de basis. Blokken worden samengevoegd, losse teksten en lijsten vervangen."""
+    uit = dict(basis)
+    for k, w in (afdeling or {}).items():
+        uit[k] = leg_over(basis[k], w) if isinstance(w, dict) and isinstance(basis.get(k), dict) and w else w
+    return uit
 
 
 def vervang(waarde, vast):
@@ -45,7 +56,10 @@ def vervang(waarde, vast):
 
 
 def laad():
-    ruw = yaml.safe_load(kies_bestand().read_text(encoding="utf-8"))
+    ruw = yaml.safe_load((MAP / "kickoff_basis.yaml").read_text(encoding="utf-8"))
+    bestand = kies_bestand()
+    if bestand:
+        ruw = leg_over(ruw, yaml.safe_load(bestand.read_text(encoding="utf-8")))
     extern = (ruw.get("extern") or "").strip() or EXTERN_STANDAARD
     dataregel = (ruw.get("dataregel") or "").replace("{extern}", extern)
     trainer = (ruw.get("trainer") or "").strip() or TRAINER_STANDAARD
