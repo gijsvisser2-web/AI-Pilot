@@ -68,7 +68,7 @@ stappen:
     resultaat_voorbeeld: "Bijvoorbeeld: een antwoord aan een collega die vraagt hoe een werkwijze in elkaar zit, met de stappen die voor hem gelden."
     extern_tekst: "Werk je vooral in {extern}? Dan mag je resultaat daar ook over gaan. Je onderzoekt het in Copilot, zonder gegevens uit {extern}."
     weet_niet_titel: "Weet je niet wat je kiest? Laat Copilot je agenda bekijken"
-    weet_niet_tekst: "Kopieer deze prompt naar Copilot. Copilot kijkt in je agenda en stelt je 3 vragen. Je krijgt 5 resultaten die je regelmatig oplevert. Kies er 1."
+    weet_niet_tekst: "Kopieer deze prompt naar Copilot. Copilot kijkt in je agenda en stelt je 3 vragen. Je krijgt 5 resultaten die je regelmatig oplevert. Kies er 1 en schrijf hierboven op wat je eraan sneller of makkelijker wilt doen."
     weet_niet_prompt: "Bekijk alleen mijn agenda van de afgelopen 2 weken, niet mijn mailbox. Stel me daarna 3 vragen, 1 tegelijk, over werk dat ik regelmatig maak. Geef dan 5 resultaten die ik regelmatig oplever, zoals antwoorden, overzichten of updates. Geef per resultaat: wat het is, voor wie, en hoe vaak ongeveer. Noem geen persoonsgegevens of klantgegevens. Geef alleen een tabel."
 
   interview:
@@ -83,7 +83,7 @@ stappen:
       - "Vertel hoe het de laatste keer echt ging."
       - "Snap je een vraag niet? Vraag om uitleg."
       - "Gaat het gesprek de verkeerde kant op? Stuur Copilot bij."
-    prompt: "Ik wil onderzoeken hoe ik dit resultaat maak en waar AI mij kan helpen: {resultaat}. Aanleiding: {pijn}. Interview me hierover. Stel steeds 1 vraag tegelijk."
+    prompt: "Ik wil onderzoeken hoe ik dit resultaat maak en waar AI mij kan helpen: {resultaat}. Aanleiding: {pijn}. Is dit resultaat te groot om in 1 keer te maken? Zeg dat dan eerst en help me het kleiner te maken. Interview me daarna hierover. Stel steeds 1 vraag tegelijk."
     waarschuwing: "Vraagt Copilot naar een naam, een klant of een nummer? Antwoord in algemene woorden: \"een collega met een vraag over een regeling\"."
     terug_tip: "Wil je toch een ander resultaat? Ga terug naar deel 1 en pas het aan. De prompts passen zich vanzelf aan."
     afsluit_titel: "Klaar met het gesprek? Zet je stappen in een tabel"
