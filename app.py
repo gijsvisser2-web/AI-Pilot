@@ -213,6 +213,13 @@ def prompt(tekst, label="Prompt voor Copilot", plak="Copilot Chat", uitleg=True)
         st.code(tekst, language=None, wrap_lines=True)
 
 
+def agenda_hulp(s):
+    """Hulp voor wie nog niet weet waar hij mee begint. Duidelijk zichtbaar, niet weggestopt."""
+    st.markdown(f"**🔎 {s['weet_niet_titel']}**")
+    st.write(s["weet_niet_tekst"])
+    prompt(s["weet_niet_prompt"])
+
+
 def vet(tekst):
     if tekst:
         st.markdown(f"**{tekst}**")
@@ -433,6 +440,7 @@ elif ss.stap == 1:
             pijn = bewaar_tekst("Je zin", "pijn", area=True, label_visibility="collapsed", placeholder=s.get("pijn_voorbeeld", ""))
         if s.get("ervaren"):
             st.caption("💡 " + s["ervaren"])
+        agenda_hulp(s)  # vóór de stop: wie nog geen idee heeft, ziet de hulp meteen
         if not pijn:
             st.caption(s.get("pijn_wacht", "Klik na het invullen buiten het vak."))
             navigatie(False, s.get("pijn_fout", "Vul eerst in waar je tegenaan loopt, of wat je beter wilt doen."))
@@ -457,15 +465,13 @@ elif ss.stap == 1:
         st.caption(s["beter_waarom"])
     if s.get("ervaren") and not (s.get("pijn_label") or s.get("pijn_balk")):
         st.caption("💡 " + s["ervaren"])
+    if not (s.get("pijn_label") or s.get("pijn_balk")):
+        agenda_hulp(s)
     if s.get("resultaat_vraag"):  # begeleidende tekst in plaats van een kopje boven het veld
         st.write(s["resultaat_vraag"])
         res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True, label_visibility="collapsed", placeholder=s.get("resultaat_voorbeeld", ""))
     else:
         res = bewaar_tekst(s["resultaat_label"], "resultaat", area=True, placeholder=s.get("resultaat_voorbeeld", ""))
-    # Agenda-hulp: duidelijk zichtbaar, niet weggestopt.
-    st.markdown(f"**🔎 {s['weet_niet_titel']}**")
-    st.write(s["weet_niet_tekst"])
-    prompt(s["weet_niet_prompt"])
     # Dataregel klein onderaan, zonder balk. Staat ook in de zijbalk.
     st.caption(f"{s['extern_tekst']} 🔒 **Mag het?** {C['dataregel']}")
     navigatie(bool(res), "Vul in wat je oplevert, en voor wie.")
