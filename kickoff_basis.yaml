@@ -33,7 +33,7 @@ zijbalk_waarschuwingen:
   - "Geen gegevens uit {extern} in Copilot."
 
 start:
-  zo_werk_je: "Zet deze app links op je scherm en Copilot Chat rechts. Om een prompt te kopiëren ga je met je muis over het grijze vak. Rechtsboven verschijnt een kopieericoon."
+  zo_werk_je: "Zet deze app links op je scherm en Copilot Chat rechts. Copilot Chat schrijft niet in je bestanden: je krijgt een antwoord, en dat zet jij op de plek waar het moet. Om een prompt te kopiëren ga je met je muis over het grijze vak. Rechtsboven verschijnt een kopieericoon."
   functie_label: "Mijn functie (bijvoorbeeld: adviseur, specialist, teamleider)"
   functie_hulp: "De app zet je functie en afdeling in de prompts. Vul je functie in, niet je naam."
   afdeling_label: "Mijn afdeling of team"
