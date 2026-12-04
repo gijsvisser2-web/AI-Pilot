@@ -113,7 +113,7 @@ delen:
   wacht:
     titel: "Pauze"
     tekst: "Na de pauze ga je verder met deel 3. Wacht tot {trainer} het zegt."
-    tip: "Wil je niet wachten? Kijk alvast in deel 3 welke keuze bij jou past."
+    tip: "Wil je niet wachten? Vraag in Copilot alvast het volgende stuk van je resultaat erbij."
 
   vastleggen:
     titel: "Leg vast wat werkte"
@@ -150,7 +150,7 @@ delen:
       - "Geef de agent een naam en een korte beschrijving."
       - "Plak je instructie in het veld Instructies."
       - "Staat het antwoord in documenten? Voeg je SharePoint-map toe als kennisbron."
-    agent_noot: "De knoppen kunnen er iets anders uitzien. Loop je vast? Vraag het {trainer}."
+    agent_noot: "De knoppen kunnen er iets anders uitzien. Loop je vast? Vraag het aan {trainer}."
 
   test:
     titel: "Test het op een nieuw voorbeeld"

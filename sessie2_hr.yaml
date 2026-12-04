@@ -5,6 +5,9 @@
 gegevens: "persoonsgegevens"
 pilot: "AI-pilot HR"
 
+# HR werkt met het trainersmodel: niet altijd Gijs. {trainer} staat overal midden in een zin.
+trainer: "de trainer"
+
 zijbalk_waarschuwingen:
   - "Ververs deze pagina niet. Dan ben je je invoer kwijt."
   - "Geen persoonsgegevens in deze app."
