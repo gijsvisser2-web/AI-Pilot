@@ -4,12 +4,13 @@
 pilot: "AI-pilot HR"
 extern: "het HR-systeem"
 trainer: "de trainer"
-dataregel: "Wat in SharePoint staat, gebruik je in Copilot. Wat in {extern} staat, gebruik je in {extern}. Zet geen persoonsgegevens of financiële gegevens van de ene applicatie in de andere. Twijfel je? Vraag het AI CoE."
+# Pilotafspraak HR: ticketgegevens mogen in Copilot, zoals HR nu al werkt. Gelijk aan sessie2_hr.yaml. Niet in deze app.
+dataregel: "Wat in SharePoint staat, gebruik je in Copilot. Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag het AI CoE."
 
 zijbalk_waarschuwingen:
   - "Ververs deze pagina niet. Dan ben je je invoer kwijt."
   - "Geen persoonsgegevens in deze app."
-  - "Geen persoonsgegevens of financiële gegevens uit {extern} in Copilot."
+  - "Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon."
 
 start:
   functie_label: "Mijn functie (bijvoorbeeld: HR-adviseur, recruiter, medewerker HR Services)"
@@ -28,7 +29,7 @@ stappen:
     weet_niet_prompt: "Bekijk alleen mijn agenda van de afgelopen 2 weken, niet mijn mailbox. Stel me daarna 3 vragen, 1 tegelijk, over werk dat ik regelmatig maak. Geef dan 5 resultaten die ik regelmatig oplever, zoals antwoorden, overzichten of updates. Geef per resultaat: wat het is, voor wie, en hoe vaak ongeveer. Noem geen persoonsgegevens. Geef alleen een tabel."
 
   interview:
-    waarschuwing: "Vraagt Copilot naar een medewerker, een naam of een personeelsnummer? Antwoord in algemene woorden: \"een medewerker met een vraag over verlof\"."
+    waarschuwing: "Vraagt Copilot om details? Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon."
 
   kies:
     stap_hulp: "Beschrijf in woorden wat je in deze stap doet, niet het nummer uit de tabel. Bijvoorbeeld: \"De belangrijkste punten uit een HR-beleidsdocument samenvatten voor mijn antwoord aan een manager.\""
@@ -37,5 +38,5 @@ stappen:
   eerste:
     # Het HR-systeem heeft nog geen AI, daarom alleen Copilot (uit de basis).
     bronnen_tip:
-      extern: "Werk in {extern} alleen met het dossier waar je nu mee bezig bent. Kopieer geen persoonsgegevens of financiële gegevens uit {extern} naar Copilot of naar deze app."
+      extern: "Werk in {extern} alleen met het dossier waar je nu mee bezig bent. Kopieer niets uit {extern} naar Copilot of naar deze app."
     klantregel: "Gaat de tekst naar een medewerker of manager? Lees hem helemaal en check de gegevens tegen het beleid of het dossier. Een tekst van AI gaat nooit naar een ander zonder dat jij hem hebt gelezen."
