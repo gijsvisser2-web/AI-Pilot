@@ -229,8 +229,7 @@ def maak_pdf():
     tekst("Idee: " + ss.get("idee", ""))
     tekst("Soort: " + (ss.get("soort") or "-"))
     tekst("Wat ik wil ontvangen: " + ss.get("ontvang", ""))
-    kop("2. De vraag die werkte")
-    tekst(ss.get("vraag_ok", ""), mono=True)
+    kop("2. Wat werkte")
     tekst("Wat het verschil maakte: " + ss.get("verschil", ""))
     kop("3. Mijn werkwijze")
     tekst("Gemaakt: " + (ss.get("gemaakt") or "-"))
@@ -332,9 +331,9 @@ elif ss.stap == 1:
         st.write(s["hulp_tekst"])
         prompt(vul_in(s["hulp_prompt"]))
     idee = bewaar_tekst(s["idee_label"], "idee", area=True, placeholder=s.get("idee_voorbeeld", ""))
+    st.info(s["grens_tekst"])
     soort = bewaar_keuze(s["soort_vraag"], s["soorten"], "soort")
     ontvang = bewaar_tekst(s["ontvang_label"], "ontvang", area=True, placeholder=s.get("ontvang_voorbeeld", ""))
-    st.caption(s["grens_tekst"])
     navigatie(
         bool(start) and bool(idee) and bool(soort) and bool(ontvang),
         "Vul je idee in en kies wat je wilt ontvangen.",
@@ -359,10 +358,9 @@ elif ss.stap == 2:
         st.caption(s["c_tekst_agent"])
     for z in s["zetten"]:
         st.markdown(f"**{z['label']}**  \n:gray[{z['voorbeeld']}]")
-    st.markdown(f"#### {s['d_titel']}")
-    st.write(s["d_tekst"])
     st.divider()
-    vraag_ok = bewaar_tekst(s["vraag_label"], "vraag_ok", area=True)
+    st.markdown(f"#### {s['werkte_titel']}")
+    st.write(s["werkte_tekst"])
     verschil = bewaar_tekst(s["verschil_label"], "verschil", placeholder=s.get("verschil_voorbeeld", ""))
     with st.expander("➕ " + s["verder_titel"]):
         st.write(s["verder_tekst"])
@@ -370,7 +368,7 @@ elif ss.stap == 2:
         st.caption(s["verder_tip"])
         st.write(s["verzonnen_tekst"])
         prompt(s["verzonnen_prompt"], "Testbestand met verzonnen rijen")
-    navigatie(bool(vraag_ok) and bool(verschil), "Plak de vraag die het beste werkte en schrijf op wat het verschil maakte.")
+    navigatie(bool(verschil), "Schrijf op wat het verschil maakte.")
 
 elif ss.stap == 3 and not ss.code2:
     s = D["wacht"]
