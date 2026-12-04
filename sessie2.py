@@ -227,7 +227,6 @@ def maak_pdf():
     kop("1. Waar ik mee verderga")
     tekst("Functie: " + ss.get("functie", "") + ", afdeling: " + ss.get("afdeling", ""))
     tekst("Idee: " + ss.get("idee", ""))
-    tekst("Soort: " + (ss.get("soort") or "-"))
     tekst("Wat ik wil ontvangen: " + ss.get("ontvang", ""))
     kop("2. Wat werkte")
     tekst("Wat het verschil maakte: " + ss.get("verschil", ""))
@@ -332,11 +331,11 @@ elif ss.stap == 1:
         prompt(vul_in(s["hulp_prompt"]))
     idee = bewaar_tekst(s["idee_label"], "idee", area=True, placeholder=s.get("idee_voorbeeld", ""))
     st.error(s["grens_tekst"], icon="⛔")
-    soort = bewaar_keuze(s["soort_vraag"], s["soorten"], "soort")
     ontvang = bewaar_tekst(s["ontvang_label"], "ontvang", area=True, placeholder=s.get("ontvang_voorbeeld", ""))
+    st.caption(s["ontvang_waarom"])
     navigatie(
-        bool(start) and bool(idee) and bool(soort) and bool(ontvang),
-        "Vul je idee in en kies wat je wilt ontvangen.",
+        bool(start) and bool(idee) and bool(ontvang),
+        "Vul je idee in en schrijf op wat je van Copilot wilt krijgen.",
     )
 
 elif ss.stap == 2:
