@@ -11,7 +11,7 @@ trainer: "de trainer"
 zijbalk_waarschuwingen:
   - "Ververs deze pagina niet. Dan ben je je invoer kwijt."
   - "Geen persoonsgegevens in deze app."
-  - "Geen persoonsgegevens of financiële gegevens uit het HR-systeem in Copilot."
+  - "Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon."
 
 start:
   functie_label: "Mijn functie (bijvoorbeeld: HR-adviseur, recruiter, medewerker HR Services)"
@@ -24,7 +24,8 @@ delen:
     ontvang_voorbeeld: "Bijvoorbeeld: een brief op basis van de juiste template, met [invulplekken] voor wat per medewerker verandert, voor een manager."
 
   vraag:
-    data: "Gebruik wat op SharePoint staat. Geen persoonsgegevens of financiële gegevens uit het HR-systeem in Copilot, en geen verzuim- of gezondheidsgegevens per persoon. Vraagt Copilot naar een naam of een personeelsnummer? Antwoord in algemene woorden: \"een medewerker met een vraag over verlof\"."
+    # Pilotafspraak HR: ticketgegevens mogen in Copilot, zoals HR nu al werkt. Niet in deze app.
+    data: "Gebruik wat op SharePoint staat. Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Typ geen persoonsgegevens in deze app."
 
   test:
     punten_voorbeeld: "Bijvoorbeeld: de juiste template, de regel die geldt, en wat de medewerker nu moet doen."
@@ -32,7 +33,7 @@ delen:
 
   bewaar:
     veilig:
-      - "Er gaat alleen data in die binnen Copilot staat, zoals SharePoint. Geen persoonsgegevens of financiële gegevens uit het HR-systeem."
+      - "Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon."
       - "Ik weet wie toegang krijgt als ik dit deel. Ik deel de werkwijze, niet de uitkomsten met informatie over collega's."
       - "Er gaat geen uitkomst naar buiten zonder dat ik hem heb gelezen."
     als_label: "Als ... (een moment in je werk, bijvoorbeeld: als er een ticket binnenkomt voor een brief)"
