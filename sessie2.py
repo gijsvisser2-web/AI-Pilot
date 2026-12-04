@@ -229,7 +229,6 @@ def maak_pdf():
     tekst("Idee: " + ss.get("idee", ""))
     tekst("Soort: " + (ss.get("soort") or "-"))
     tekst("Wat ik wil ontvangen: " + ss.get("ontvang", ""))
-    tekst("Wat Copilot doet: " + (ss.get("rol") or "-"))
     kop("2. De vraag die werkte")
     tekst(ss.get("vraag_ok", ""), mono=True)
     tekst("Wat het verschil maakte: " + ss.get("verschil", ""))
@@ -335,14 +334,10 @@ elif ss.stap == 1:
     idee = bewaar_tekst(s["idee_label"], "idee", area=True, placeholder=s.get("idee_voorbeeld", ""))
     soort = bewaar_keuze(s["soort_vraag"], s["soorten"], "soort")
     ontvang = bewaar_tekst(s["ontvang_label"], "ontvang", area=True, placeholder=s.get("ontvang_voorbeeld", ""))
-    rol = bewaar_keuze(s["rol_vraag"], s["rollen"], "rol")
-    st.caption(s["rollen_hulp"])
-    helpt_niet = rol == s["rollen"][-1]
-    if helpt_niet:
-        st.warning(s["niet_tekst"])
+    st.caption(s["grens_tekst"])
     navigatie(
-        bool(start) and bool(idee) and bool(soort) and bool(ontvang) and bool(rol) and not helpt_niet,
-        s["niet_tekst"] if helpt_niet else "Vul je idee in, kies wat je wilt ontvangen en wat Copilot doet.",
+        bool(start) and bool(idee) and bool(soort) and bool(ontvang),
+        "Vul je idee in en kies wat je wilt ontvangen.",
     )
 
 elif ss.stap == 2:
