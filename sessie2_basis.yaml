@@ -5,11 +5,13 @@
 # vooral voorbeelden. Dat bestand ligt over deze basis heen: wat er niet in staat, komt hiervandaan.
 # Je kiest de afdeling met ?pilot=<afdeling> achter de link. Zonder ?pilot= laadt de app cc.
 #
-# In prompts vult de app {functie}, {afdeling}, {stap}, {oplevert}, {tests}, {herstel} en {instructie} in.
+# Opbouw (december 2026): 5 delen. Lage drempel, hoog plafond: elk deel heeft een basisopdracht
+# en een blok "Verder?" voor wie meer wil. Toepassen boven begrip: geen uitleg over hoe Copilot werkt.
+# De teksten staan onder "delen". Het oude blok "stappen" gebruikt de app niet meer.
+#
+# In prompts vult de app {functie}, {afdeling}, {verschil} en {resultaat} in.
 # {trainer} wordt overal vervangen door de naam bij trainer.
 # {gegevens} wordt overal vervangen door de tekst bij gegevens, bijvoorbeeld "klantgegevens".
-# Geen blok "tools": de afdeling werkt alleen in Copilot. Heeft het systeem van de afdeling eigen AI,
-# zet dan een blok tools en de teksten met _sf in het afdelingsbestand (zie sessie2_cc.yaml).
 
 titel: "Bouw je werkwijze"
 pilot: "AI-pilot"
@@ -30,253 +32,173 @@ zijbalk_waarschuwingen:
   - "Geen {gegevens} uit andere systemen in Copilot."
 
 start:
-  tekst: "Vorige keer koos je 1 stap en testte je die. Vandaag maak je daar een vaste werkwijze van: een instructie die je zelf schrijft, test en verbetert. Houd je pdf van de kickoff bij de hand."
-  zo_werk_je: "Zet deze app links op je scherm en Copilot Chat rechts. Om een prompt te kopiëren ga je met je muis over het grijze vak. Rechtsboven verschijnt een kopieericoon."
-  waarom: "Een prompt die je 1 keer gebruikt, geeft elke keer iets anders. Een vaste werkwijze geeft elke keer bruikbare output."
+  tekst: "In de kickoff probeerde je Copilot uit op 1 stap van je werk. Vandaag maak je daar iets van dat je blijft gebruiken: een resultaat waar je tevreden over bent, en de manier waarop je het kreeg."
+  zo_werk_je: "Zet deze app links op je scherm en Copilot Chat rechts. Copilot Chat schrijft niet in je bestanden: je krijgt een antwoord, en dat zet jij op de plek waar het moet. Een prompt kopieer je met het icoon rechtsboven in het grijze vak."
   functie_label: "Mijn functie (bijvoorbeeld: adviseur, specialist, teamleider)"
-  functie_hulp: "De app zet je functie en afdeling in de prompts. Geen naam invullen."
+  functie_hulp: "De app zet je functie en afdeling in de prompts. Vul je functie in, niet je naam."
   afdeling_label: "Mijn afdeling of team"
   afdeling_standaard: ""
-  tijdelijk_titel: "Vandaag test je in een tijdelijke chat"
-  tijdelijk_tekst: "Een tijdelijke chat is een gesprek in Copilot zonder geheugen. Copilot gebruikt dan niet wat hij uit je eerdere gesprekken over je weet. Zo test je je instructie zoals een nieuwe collega hem zou gebruiken. Je opent hem in Copilot Chat bij een nieuw gesprek, via het icoon van de tijdelijke chat. {trainer} laat het zien in de demo."
 
-stappen:
-  tests:
-    titel: "Terug naar je tests"
+delen:
+  verder:
+    titel: "Waar ga je mee verder?"
     tijd: 10
-    intro: "Pak je pdf van de kickoff erbij. Beschrijf je stap opnieuw, kijk hoe je tests gingen en kies hoe je verdergaat."
-    waarom: "Je tests laten zien wat Copilot nog mist. Daar begint je werkwijze."
-    stap_label: "Mijn stap, in woorden (staat in je pdf bij 3)"
-    stap_hulp: "Schrijf wat je doet, niet het nummer. Niet: \"Stap 2\". Wel: \"De regels uit een werkinstructie samenvatten voor mijn antwoord\"."
-    agent_hulp: "Heb je al een agent? Beschrijf de stap die je agent doet, niet \"mijn agent\". Doet hij meerdere stappen? Kies de stap waar je hem het minst vertrouwt. Die ga je vandaag breken. Elke keer dat je hem op echt werk gebruikte, telt als test."
-    stap_fout: "Beschrijf je stap in woorden, niet met een nummer. Copilot weet niet wat \"stap 2\" is."
-    oplevert_label: "Wat levert deze stap op, en voor wie?"
-    check_titel: "Is je stap concreet genoeg? Doe de check"
-    check_vragen:
-      - "Wat doe je precies? 1 handeling, zoals zoeken, vergelijken, samenvatten of controleren."
-      - "Waarmee doe je dat? Welke informatie of bron gebruik je?"
-      - "Wanneer ben je klaar? Wat ligt er dan voor je?"
-    check_te_breed: "Te breed: \"Vragen van collega's afhandelen\". Dat is een heel proces."
-    check_concreet: "Concreet: \"De regels uit de werkinstructie op SharePoint samenvatten in 5 regels, als start voor mijn antwoord aan een collega\". 1 handeling, 1 bron, en je weet wanneer je klaar bent."
-    check_prompt_intro: "Kom je er niet uit? Laat Copilot meedenken."
-    check_prompt: "Ik werk als {functie} bij {afdeling} van PostNL. Ik wil 1 concrete werkstap kiezen om met AI te verbeteren. Mijn stap is nu: {stap}. Dit moet hij opleveren: {oplevert}. Controleer of dit 1 handeling is, of eigenlijk meerdere stappen of een eindresultaat. Is het te breed? Stel me dan maximaal 3 vragen, 1 tegelijk, om de stap kleiner te maken. Geef daarna een voorstel voor mijn stap in woorden, en wat die stap oplevert en voor wie. Kies niet voor mij. Noem geen {gegevens}."
-    oplevert_hulp: "Alleen het resultaat van deze ene stap, niet het eindresultaat van je hele werk. Bijvoorbeeld: \"een samenvatting van de werkinstructie, voor mijn antwoord aan een collega\"."
-    hoe_vaak: "Hoe vaak deed je je stap op echt werk sinds de kickoff?"
-    hoe_vaak_opties: ["0 keer", "1 keer", "2 keer", "3 keer of vaker"]
-    scores: ["Bruikbaar", "Deels bruikbaar", "Niet bruikbaar"]
-    opbrengst: ["Sneller", "Beter", "Consistenter", "Makkelijker", "Geen voordeel"]
-    niet_getest: "Niet getest? Geen probleem, dat geldt voor veel mensen. Je gebruikt vandaag je eerste resultaat uit de kickoff. Je test alsnog in stap 4."
-    waarom_niet: ["Geen tijd", "Vergeten", "Wist niet hoe", "Geen geschikte taak voorbijgekomen", "Anders"]
-    kickoff_label: "Je eerste resultaat uit de kickoff: score en wat je zelf nog moest doen (staat in je pdf bij 4)"
-    verder_opties:
-      - "Doorgaan: mijn stap werkt, ik maak er een vaste werkwijze van"
-      - "Aanpassen: mijn stap werkt deels, ik maak hem kleiner of anders"
-      - "Andere stap: deze stap past niet, ik kies een andere uit mijn tabel"
-      - "Doorverwijzen: mijn stap kan niet in Copilot, er is een koppeling met een ander systeem nodig"
-    aanpassen_tekst: "Laat Copilot je helpen de stap kleiner of anders te maken. Pas daarna het veld Mijn stap hierboven aan."
-    aanpassen_prompt: "Ik werk als {functie} bij {afdeling} van PostNL. Ik wil AI gebruiken bij deze stap: {stap}. Het werkte deels. Dit moest ik zelf nog doen: {herstel}. Help me de stap kleiner of anders te maken. Stel me eerst maximaal 3 vragen, 1 tegelijk. Geef daarna 2 opties: een kleinere versie van de stap en een andere aanpak. Kies niet voor mij. Noem geen {gegevens}."
-    andere_tekst: "Pak je tabel uit de pdf (bij 2). Laat Copilot meedenken over een betere stap. Pas daarna het veld Mijn stap hierboven aan."
-    andere_prompt: "Ik werk als {functie} bij {afdeling} van PostNL. Dit zijn de stappen van een taak die ik regelmatig doe: [plak je tabel uit de pdf]. Ik koos eerst deze stap: {stap}. Die past niet, omdat: [waarom]. Welke 2 stappen passen beter om met AI te proberen? Leg per stap in 1 zin uit waarom. Kies niet voor mij. Noem geen {gegevens}."
-    door_tekst: "Schrijf je idee op. Het komt in je pdf en gaat naar het AI CoE. Kies daarna een andere stap uit je tabel die wel kan, en pas het veld Mijn stap hierboven aan."
-    door_label: "Mijn idee voor het AI CoE: welk systeem of welke koppeling is nodig?"
-    vinkjes_intro: "Klaar? Zet het vinkje en ga verder."
-    vinkje: "Ik heb mijn stap in woorden beschreven en gekozen hoe ik verderga"
+    intro: "Je neemt je idee uit de kickoff mee, of een agent die je al gebruikt. In dit deel maak je concreet wat je vandaag van Copilot wilt krijgen."
+    start_vraag: "Waar ga je mee verder?"
+    start_opties:
+      - "Mijn idee uit de kickoff, of iets anders uit mijn werk"
+      - "Een agent die ik al gebruik en beter wil maken"
+      - "Ik weet het nog niet"
+    agent_tekst: "Zorg dat je de instructie van je agent bij de hand hebt. Gebruik je de agent van een ander en zie je de instructie niet? Vraag hem op bij de maker, of vraag {trainer} om hulp."
+    weet_niet_tekst: "Geen probleem. Gebruik de prompt hieronder, of steek je hand op."
+    idee_label: "Mijn idee of mijn agent, in 1 zin"
+    idee_voorbeeld: "Bijvoorbeeld: antwoorden op vragen van collega's over een werkwijze."
+    soort_vraag: "Wat wil je van Copilot ontvangen?"
+    soorten:
+      - "Een tekst: mail, antwoord, brief of verslag"
+      - "Een overzicht: informatie bij elkaar en op een rij"
+      - "Een analyse: wat valt op in een Excel of in documenten"
+      - "Een voorbereiding of ideeën: punten en vragen voor een gesprek, of opties"
+      - "Een check: klopt dit stuk met de regels"
+      - "Iets anders"
+    ontvang_label: "Wat wil je precies ontvangen, en voor wie?"
+    ontvang_voorbeeld: "Bijvoorbeeld: een concept-antwoord van 5 regels aan een collega, met de regel uit de werkinstructie."
+    rol_vraag: "Wat doet Copilot hierbij?"
+    rollen:
+      - "Copilot doet het werk: elke keer een nieuwe tekst of een nieuw antwoord"
+      - "Copilot zoekt het op: het antwoord staat in documenten op SharePoint"
+      - "Copilot leert je iets inrichten: het moet elke keer precies hetzelfde, zoals een Excel die bestanden samenvoegt"
+      - "Copilot helpt hier niet"
+    rollen_hulp: "Copilot helpt niet bij een besluit nemen, wachten op iemand, iets invoeren in een systeem, gegevens van het ene systeem naar het andere halen, of vanuit Chat je bestanden aanpassen. Copilot in Word of Excel werkt wel in het bestand dat je open hebt."
+    niet_tekst: "Kies dan samen met {trainer} of met Copilot een ander idee. Heeft je idee een koppeling tussen systemen nodig? Schrijf het op in deel 5. Het gaat naar het AI CoE."
+    hulp_titel: "Weet je niet waar je mee verder gaat? Laat Copilot meedenken"
+    hulp_tekst: "Plak deze prompt in Copilot Chat. Kies daarna 1 van de voorstellen."
+    hulp_prompt: "Ik werk als {functie} bij {afdeling} van PostNL. Stel me 3 vragen, 1 tegelijk, over werk dat ik deze week deed en dat steeds terugkomt. Stel daarna 3 dingen voor die Copilot voor mij kan maken: een tekst, een overzicht, een analyse, een voorbereiding of een check. Zeg per voorstel in 1 zin wat ik krijg en voor wie. Noem geen {gegevens}."
 
-  ontwerp:
-    titel: "Schrijf je instructie"
-    tijd: 15
-    intro: "Zie Copilot als een nieuwe collega in je team. Wil je dat hij meewerkt, dan moet je hem informeren. Schrijf in je eigen woorden wat hij moet weten. De rol vult de app zelf in met je functie. Kort mag. De app maakt er 1 instructie van."
-    bestaand_vraag: "Heb je voor deze stap al een instructie of een agent die je gebruikt?"
-    bestaand_opties: ["Nee, ik schrijf hem nu", "Ja, ik heb al een instructie of agent"]
-    bestaand_tekst: "Zet je bestaande instructie in de 4 velden hieronder. Weet je niet wat waar hoort? Laat Copilot hem verdelen met de prompt hieronder. In stap 3 kijkt Copilot er kritisch naar."
-    bestaand_prompt: "Dit is mijn instructie voor Copilot: [plak je instructie]. Verdeel hem onder 4 kopjes: Doel, Context, Actie, Verwachting. Verander niets aan de inhoud. Past iets nergens onder, zet het dan onder een 5e kopje: Overig. Voer de instructie niet uit."
-    waarom: "Straks is er geen app. Wie zelf een instructie kan schrijven, kan Copilot ook maandag aan het werk zetten."
-    vast_titel: "Loop je vast? Laat Copilot je interviewen"
-    vast_tekst: "Weet je niet wat je moet invullen? Plak deze prompt in een tijdelijke chat. Copilot stelt je vragen. Neem daarna alleen over wat jij zei."
-    prompt: |-
-      Ik werk als {functie} bij {afdeling} van PostNL. Ik wil van deze stap een vaste werkwijze maken: {stap}. Dit moet het opleveren: {oplevert}. Zo gingen mijn tests: {tests}.
-
-      Interview me. Stel 1 vraag tegelijk en zet erbij welke vraag het is, bijvoorbeeld "Vraag 2 van maximaal 5". Geef bij elke vraag een kort voorbeeld van een antwoord. Bouw voort op mijn antwoorden.
-
-      Onderwerpen: wat de stap oplevert en voor wie, welke informatie ik elke keer heb, wat Copilot moet doen en in welke volgorde, en hoe het resultaat eruit moet zien. Vraag ook of een deel van deze stap beter een vaste regel is (altijd hetzelfde, zonder afweging, bijvoorbeeld een formule in Excel) dan werk voor AI.
-
-      Noem geen {gegevens}. Vraag niet naar tijd.
-
-      Geef na maximaal 5 vragen alleen een overzicht met 4 kopjes: Doel, Context, Actie, Verwachting. Maximaal 2 regels per kopje. Gebruik alleen wat ik zei.
-    hulp_vraag: "Wat heb je gebruikt?"
-    hulp_opties: ["Alleen de voorbeelden bij de velden", "Het interview met Copilot"]
-    waarschuwing: "Vraagt Copilot naar een naam, een klant of een nummer? Antwoord in algemene woorden: \"een collega met een vraag over een regeling\"."
-
-  instructie:
-    titel: "Laat Copilot meekijken"
-    tijd: 18
-    intro: "Je instructie is af. Laat Copilot er nu als coach naar kijken: wat mist een nieuwe collega die jouw werk niet kent? Daarna schrijf je op wat jij zelf blijft doen."
-    coach_titel: "a. Laat Copilot meekijken als coach"
-    coach_tekst: "Plak deze prompt in een tijdelijke chat. Je instructie staat er al in."
-    coach_prompt: |-
-      Kijk als coach mee naar mijn instructie voor Copilot. Voer de instructie niet uit.
-
-      Mijn stap: {stap}.
-
-      Mijn instructie:
-      {instructie}
-
-      Lees hem alsof je een nieuwe collega bent die mijn werk niet kent. Wat ontbreekt of is onduidelijk? Kijk naar Doel, Context, Actie en Verwachting. Noem maximaal 3 punten, het belangrijkste eerst. Geef bij elk punt een vraag die ik mezelf kan stellen. Schrijf geen nieuwe versie. Ik pas hem zelf aan. Noem geen {gegevens}.
-    aanpas_titel: "b. Pas je instructie aan"
-    coach_label: "Welk punt van Copilot neem je over? Niets? Schrijf dan waarom niet."
-    aanpas_tekst: "Pas hieronder aan wat nodig is. Neem alleen over wat klopt voor jouw werk."
-    jij_titel: "c. Voor jou, niet voor Copilot"
-    jij_tekst: "Deze 3 vragen gaan niet in je instructie. Ze komen in je pdf. Zo weet jij, en straks een collega, wat je altijd zelf doet."
-    velden:
-      doel: "Doel: wat lever je op, en voor wie? Bijvoorbeeld: \"een concept voor een antwoord aan een collega, dat ik zelf verstuur\""
-      input: "Context: wat geef je Copilot elke keer mee, en waar komt het vandaan? Bijvoorbeeld: \"de vraag in algemene woorden, en de werkinstructie op SharePoint\""
-      aanpak: "Actie: wat moet Copilot doen, en in welke volgorde? Zet elke stap op een nieuwe regel. Bijvoorbeeld: \"1. Vat de vraag samen. 2. Zoek het antwoord in de werkinstructie. 3. Schrijf een concept.\""
-      output: "Verwachting: hoe ziet het resultaat eruit? Lengte, opbouw en toon. Bijvoorbeeld: \"maximaal 10 regels, je-vorm, zakelijk en vriendelijk, sluit af met wat de ontvanger nu moet doen\""
-    controle_label: "Mijn controle: wat check ik altijd aan de uitkomst voordat ik hem gebruik? Bijvoorbeeld: \"kloppen de feiten en cijfers met de bron?\" (komt in je pdf, niet in de instructie)"
-    niet_label: "Wanneer gebruik ik de uitkomst niet? Bijvoorbeeld: \"als er informatie ontbreekt\", \"als de situatie afwijkt van normaal\" of \"als er een besluit met grote gevolgen aan hangt\". Zo weten jij en straks een collega waar de grens ligt, en gaat er geen fout resultaat verder. (komt in je pdf, niet in de instructie)"
-    mensenwerk_label: "Dit blijft mensenwerk: wat beslis of doe ik altijd zelf? Bijvoorbeeld: \"versturen\", \"een toezegging doen\" of \"een uitzondering maken\""
-    sjabloon: "Ik werk als {functie} bij {afdeling} van PostNL. Doel: {doel}. Context: {input}. Actie: {aanpak}. Verwachting: {output}. Ontbreekt er informatie? Stel dan eerst maximaal 2 vragen, 1 tegelijk. Noem geen {gegevens}. Benoem aan het eind je aannames, ontbrekende informatie en wat ik zelf moet controleren."
-    kleur_vraag: "Mag het? Kies 1 kleur voor de input die je gaat gebruiken"
-    kleuren:
-      - "Groen: data binnen Copilot waar ik zelf bij kan, zoals SharePoint. Geen {gegevens}."
-      - "Oranje: ik twijfel"
-      - "Rood: {gegevens}, of data van buiten Copilot"
-    groen: "Ga door."
-    oranje: "Zoek het uit met Copilot of vraag het AI CoE. Test vandaag met een verzonnen voorbeeld."
-    rood: "Niet gebruiken. Laat Copilot een verzonnen voorbeeld maken, of kies andere input of een andere stap."
-    uitzoeken_prompt: "Ik wil deze soort input gebruiken voor een taak: [beschrijf de input, plak geen echte gegevens]. Zitten hier {gegevens} in? Leg in 3 zinnen uit waarom wel of niet. Wat kan ik weglaten of algemeen maken?"
-    uitzoeken_noot: "Twijfel je daarna nog? Vraag het AI CoE. Copilot helpt je nadenken, maar beslist niet wat mag."
-    verzonnen_prompt: "Maak 1 verzonnen voorbeeld van [soort input, bijvoorbeeld: een mail van een collega met een vraag] voor mijn werk als {functie} bij {afdeling}. Gebruik geen echte namen, nummers of {gegevens}. Maak het realistisch, maar duidelijk verzonnen."
-    rood_vinkje: "Ik gebruik een verzonnen voorbeeld of andere input"
-    vinkje_intro: "Lees je instructie nog 1 keer. Klopt hij? Zet dan het vinkje."
-    vinkje: "Een collega snapt deze instructie zonder uitleg van mij"
-    waarom: "Een instructie die je zelf schrijft, kun je ook zelf verbeteren en uitleggen aan een collega."
+  vraag:
+    titel: "Vraag, kijk, scherp aan"
+    tijd: 35
+    intro: "Nu maak je het, samen met Copilot. Je begint zoals je het nu zou vragen. Daarna maak je het beter, steeds een beetje."
+    a_titel: "a. Vraag het zoals je het nu zou doen"
+    a_tekst: "Open een nieuw gesprek in Copilot Chat en typ je vraag in 1 zin, zonder hulp. Werk je met een agent? Geef je agent een gewoon voorbeeld uit je werk."
+    b_titel: "b. Kijk naar het antwoord"
+    b_vragen:
+      - "Zou je dit gebruiken?"
+      - "Wat mist er?"
+      - "Kun je controleren of het klopt?"
+    c_titel: "c. Scherp aan"
+    c_tekst: "Kies 1 manier en typ het in je eigen woorden. Kijk weer naar het antwoord. Herhaal tot je het zou gebruiken."
+    zetten:
+      - label: "Kleiner"
+        voorbeeld: "Doe alleen het eerste stuk: [welk stuk]."
+      - label: "Voor wie en waarvoor"
+        voorbeeld: "Dit is voor [wie]. Die moet er [wat] mee doen."
+      - label: "Laat zien hoe goed eruitziet"
+        voorbeeld: "Zo moet het eruitzien: [plak een voorbeeld]. Maak het in dezelfde vorm."
+      - label: "Leer het me, in plaats van het te doen"
+        voorbeeld: "Dit moet elke week precies zo. Leer me het 1 keer inrichten in [Excel]."
+    d_titel: "d. Bouw uit"
+    d_tekst: "Is het antwoord goed? Vraag dan het volgende stuk erbij. Zo bouw je vanuit iets dat klopt naar je hele resultaat."
+    data: "Gebruik wat op SharePoint staat. Geen {gegevens} uit andere systemen in Copilot. Vraagt Copilot naar een naam of een nummer? Antwoord in algemene woorden."
+    vraag_label: "Plak de vraag die het beste werkte"
+    verschil_label: "Wat maakte het verschil? (1 regel)"
+    verschil_voorbeeld: "Bijvoorbeeld: toen ik liet zien hoe het eruit moest zien."
+    verder_titel: "Verder? Moet dit elke keer precies zo? Laat Copilot je het 1 keer leren inrichten"
+    verder_tekst: "Voor werk dat elke week hetzelfde is, zoals Excel-bestanden samenvoegen of opschonen. Je richt het 1 keer in, bijvoorbeeld met Power Query in Excel. Daarna klik je op Vernieuwen."
+    verder_prompt: "Ik wil [dit] elke keer op dezelfde manier in [Excel / Word / PowerPoint]. Leer me het 1 keer in te richten, stap voor stap, 1 stap tegelijk. Wacht na elke stap tot ik 'klaar' zeg. Krijg ik een foutmelding, dan plak ik die hier."
+    verder_tip: "Voeg je bestanden samen? Zet het hoofdbestand in een andere map dan de bronbestanden."
+    verzonnen_tekst: "Staan er {gegevens} in je bestand? Laat Copilot dan een testbestand maken op basis van alleen je kolomnamen."
+    verzonnen_prompt: "Dit zijn de kolomnamen van mijn bestand: [kolomnamen]. Maak 50 verzonnen rijen met dezelfde kolommen en dezelfde notatie. Zet er 3 lastige rijen tussen: 1 met een lege cel, 1 dubbele en 1 met een afwijkende waarde. Geef het als tabel."
 
   wacht:
     titel: "Pauze"
-    tekst: "Na de pauze ga je verder met stap 4. Wacht tot {trainer} het zegt."
-    tip: "Wil je niet wachten? Plak je instructie alvast in een tijdelijke chat in Copilot en kijk wat er gebeurt."
-  test:
-    titel: "Test je instructie op een gewoon voorbeeld"
-    tijd: 12
-    intro: "Je instructie staat klaar: zelf geschreven of je bestaande. Nu kijk je of hij werkt als je stap echt voorkomt in je werk. Dat doe je in 5 korte stappen, a tot en met e."
-    stap1_titel: "a. Kies 1 gewoon voorbeeld van je stap"
-    stap1_tekst: "Denk aan 1 keer dat je stap voorkwam, bijvoorbeeld deze week. Dat voorbeeld is de input die je straks aan Copilot geeft. Kies een gewoon voorbeeld, niet het moeilijkste. Dat komt in stap 5. Gebruik geen {gegevens}: maak het algemeen of verzin een voorbeeld dat erop lijkt."
-    stap2_titel: "b. Wat moet er zeker in het resultaat staan?"
-    punten_label: "Schrijf 1 tot 3 punten op"
-    punten_waarom: "Doe dit voordat je Copilot opent. Dan beoordeel je straks op inhoud, en niet op \"het ziet er goed uit\"."
-    stap3_titel: "c. Plak je instructie in een tijdelijke chat"
-    stap3_tekst: "Open in Copilot een tijdelijke chat. Geen tijdelijke chat? Open dan een nieuw gesprek. Plak je instructie."
-    waarom: "Waarom een tijdelijke chat? Met geheugen aan onthoudt Copilot dingen uit je eerdere gesprekken, ook in een nieuw gesprek. Een tijdelijke chat gebruikt dat geheugen niet. Zo werkt je instructie zoals bij een nieuwe collega die jouw werk nog niet kent."
-    stap4_titel: "d. Geef je input en lees de uitkomst"
-    stap5_titel: "e. Beoordeel de uitkomst"
-    waarschuwing: "Geen {gegevens} uit andere systemen in Copilot. Maak het algemeen of verzin een voorbeeld dat erop lijkt."
-    bijsturen_tekst: "Niet goed genoeg? Typ eerst zelf in 1 zin wat er beter moet. Verander steeds 1 ding en vergelijk met het vorige antwoord."
-    bijsturen_titel: "Hulp: zinnen om bij te sturen"
-    bijsturen:
-      - label: "Te algemeen"
-        prompt: "Maak het specifieker voor [situatie]."
-      - label: "Verkeerde toon"
-        prompt: "Dit is voor [ontvanger]. Pas de toon aan."
-      - label: "Twijfel of het klopt"
-        prompt: "Welke aannames maak je in dit antwoord?"
-      - label: "Je wilt opties"
-        prompt: "Geef 2 andere versies."
-      - label: "Rommelig"
-        prompt: "Orden het met koppen."
-      - label: "Te lang"
-        prompt: "Geef alleen het resultaat, zonder advies en uitleg."
-    bijsturing_label: "Welke bijsturing maakte het verschil? (leeg laten als je niet bijstuurde)"
-    hulp_opties: ["Geen", "Bijstuurzinnen"]
-    vinkjes_intro: "Controleer de uitkomst. Vink aan wat klopt."
-    controle:
-      - "Mijn punten staan erin"
-      - "Klopt het? Feiten en bronnen nagekeken"
-      - "Past het? Bij de ontvanger, de toon, PostNL"
-      - "Helpt het? Sneller, beter, consistenter of makkelijker"
-      - "Mag het? Input en output veilig"
-    klantregel: "Gaat de tekst naar een ander? Lees hem helemaal en check de gegevens tegen de bron. Een tekst van AI gaat nooit naar een ander zonder dat jij hem hebt gelezen."
-    scores: ["Bruikbaar", "Deels bruikbaar", "Niet bruikbaar"]
-    herstel_label: "Wat moest je zelf nog doen voordat het bruikbaar was?"
+    tekst: "Na de pauze ga je verder met deel 3. Wacht tot {trainer} het zegt."
+    tip: "Wil je niet wachten? Kijk alvast in deel 3 welke keuze bij jou past."
 
-  breek:
-    titel: "Test je instructie op een lastig voorbeeld"
-    tijd: 12
-    intro: "Bij een gewoon voorbeeld werkt bijna elke instructie. Nu zoek je de grens: wat gebeurt er op een drukke dag, met lastige input? Dat doe je in 5 korte stappen, a tot en met e."
-    stap1_titel: "a. Laat Copilot 3 lastige voorbeelden maken"
-    stap1_tekst: "Kopieer de prompt en plak hem in Copilot. Je instructie staat er al in. Copilot maakt 3 verzonnen voorbeelden en zegt bij elk wat een goed antwoord zou doen."
-    prompt: |-
-      Dit is mijn instructie: {instructie}
-
-      Ik werk als {functie} bij {afdeling} van PostNL. Bedenk 3 lastige voorbeelden van input voor deze instructie, passend bij mijn werk: 1 die onvolledig is, 1 die afwijkt van normaal, en 1 waarbij het goede antwoord is "dat weet ik niet" of "dat mag niet". Maak ze kort en verzonnen, zonder echte {gegevens}. Zet bij elk voorbeeld in 1 zin wat een goed antwoord zou doen. Geef alleen de 3 voorbeelden.
-    stap2_titel: "b. Kies er 1"
-    stap2_tekst: "Kies het voorbeeld dat het meest lijkt op wat jij in je werk tegenkomt. Neem ook over wat een goed antwoord zou doen: daar meet je straks tegen."
-    geval_label: "Mijn lastige voorbeeld, en wat een goed antwoord zou doen (kort, zonder gegevens)"
-    stap3_titel: "c. Plak je instructie en het lastige voorbeeld in een nieuwe tijdelijke chat"
-    stap3_tekst: "Open een nieuwe tijdelijke chat. Plak je instructie. Geef daarna het lastige voorbeeld als input."
-    stap4_titel: "d. Doet het antwoord wat een goed antwoord zou doen?"
-    mis_label: "Wat ging er mis, of waar ging Copilot gokken? (Ging alles goed? Schrijf dat op.)"
-    stap5_titel: "e. Beoordeel"
-    waarom: "Waarom een lastig voorbeeld? Op een rustige dag werkt bijna elke instructie. Hier zie je waar hij nog stukgaat. Dat is precies wat je in stap 6 verbetert."
-    hulp_opties: ["Copilot bedacht het voorbeeld", "Zelf bedacht"]
-    scores: ["Bruikbaar", "Deels bruikbaar", "Niet bruikbaar"]
-
-  verander:
-    titel: "Verbeter je instructie: 1 ding"
-    tijd: 10
-    intro: "Je weet nu waar je instructie het lastig had. Nu verbeter je hem. Alleen 1 ding, zodat je ziet wat het verschil maakt. Dat doe je in 4 korte stappen, a tot en met d."
-    terugblik_titel: "Dit schreef je eerder op"
-    terugblik_mis: "Stap 5, wat ging er mis:"
-    terugblik_bijsturing: "Stap 4, deze bijsturing hielp:"
-    terugblik_leeg: "(niets ingevuld)"
-    stap1_titel: "a. Kies wat je aanpast"
-    stap1_tekst: "Kies 1 ding. Twee manieren die vaak werken: los op wat er in stap 5 misging, of zet de zin die in stap 4 hielp vast in je instructie. Dan hoef je hem de volgende keer niet meer te typen."
-    aanpas_label: "Wat pas je aan, en waarom?"
-    hulp_titel: "Weet je niet wat je moet aanpassen? Laat Copilot 1 aanpassing voorstellen"
-    hulp_prompt: "Dit is mijn instructie: {instructie}. Hij ging mis bij een lastig voorbeeld. Dit gebeurde: {mis}. Stel 1 aanpassing voor in mijn instructie. Verander verder niets. Geef alleen de aangepaste zin en zeg in welk deel hij hoort: Doel, Context, Actie of Verwachting."
-    stap2_titel: "b. Pas het aan in 1 veld"
-    velden_noot: "Hieronder staat je instructie uit stap 3. Pas alleen het veld aan dat bij jouw aanpassing hoort."
-    stap3_titel: "c. Test opnieuw, met hetzelfde lastige voorbeeld"
-    stap3_tekst: "Open een nieuwe tijdelijke chat. Plak versie 0.2. Geef hetzelfde lastige voorbeeld als in stap 5. Zo zie je of jouw aanpassing het verschil maakt."
-    stap4_titel: "d. Vergelijk met de vorige keer"
-    vinkje: "Ik heb versie 0.2 getest met hetzelfde lastige voorbeeld"
-    beter_opties: ["Beter", "Hetzelfde", "Slechter"]
-    beter_slechter: "Hetzelfde of slechter? Dat is ook informatie. Zet de oude zin terug of probeer een andere aanpassing. Versie 0.1 staat in je pdf."
-    waarom: "Waarom maar 1 ding? Verander je 1 ding, dan zie je wat het verschil maakt. Verander je alles tegelijk, dan weet je niet wat hielp."
-
-  bewaar:
-    titel: "Bewaar en plan"
-    tijd: 10
-    intro: "Je hebt een eerste vaste werkwijze. Nu moet hij zich bewijzen in je echte werk."
-    veilig_intro: "Check dit voordat je je werkwijze bewaart of deelt."
-    veilig:
-      - "Welke data gaat erin? Alleen data binnen Copilot, zoals SharePoint. Geen {gegevens}"
-      - "Wie krijgt toegang als ik dit deel? Dat weet ik. Ik deel de instructie, niet de uitkomsten met informatie over collega's"
-      - "Gaat er output naar buiten zonder dat ik kijk? Nee"
-    twijfel: "Twijfel? Niet delen. Vraag het eerst aan het AI CoE."
-    plan_intro: "Wanneer gebruik je je werkwijze in je echte werk? Maak het concreet."
-    als_label: "Als ... (een moment in je werk, bijvoorbeeld: als een collega mailt met een vraag)"
-    dan_label: "dan ... (wat je doet, bijvoorbeeld: open ik Copilot en plak ik mijn instructie)"
-    tests:
-      - "Test 1: een gewoon voorbeeld van je stap (dag en tijd)"
-      - "Test 2: een volgend echt voorbeeld (dag en tijd)"
-      - "Test 3: lastige of afwijkende input (dag en tijd)"
-    tests_hulp: "Schrijf een dag en een tijd, zoals \"dinsdag 10:00\". Zet ze nu in je agenda."
-    bewaar_tekst: "Bewaar je instructie waar je werkt, niet alleen in de pdf. Zet hem op een plek die je openhebt als het moment komt, bijvoorbeeld een notitie naast je mailbox. De pdf is je bewijs, niet je gereedschap."
-    bewaar_label: "Hier bewaar ik mijn instructie"
-    agent_titel: "Later een agent maken?"
-    agent_intro: "Doe dit pas na 3 goede tests op echt werk. Je instructie is de basis."
+  vastleggen:
+    titel: "Leg vast wat werkte"
+    tijd: 25
+    intro: "Je hebt een antwoord waar je tevreden over bent. Nu leg je vast hoe je het kreeg, zodat het de volgende keer sneller gaat. Copilot schrijft het op. Jij checkt of het klopt."
+    gemaakt_vraag: "Wat heb je in deel 2 gemaakt?"
+    gemaakt_opties:
+      - "Een tekst of antwoord dat ik vaker nodig heb"
+      - "Een Excel, sjabloon of dashboard dat ik heb ingericht"
+      - "Een betere versie van mijn agent"
+    instructie_tekst: "Plak deze prompt in hetzelfde gesprek. Copilot maakt er een instructie van, zodat je het de volgende keer in 1 keer krijgt."
+    instructie_prompt: "Schrijf op basis van ons gesprek 1 instructie waarmee ik dit resultaat de volgende keer in 1 keer krijg. Gebruik de kopjes Doel, Context, Actie en Verwachting. Zet er een voorbeeld van het goede resultaat in, met [invulplekken] voor wat elke keer verandert. Zet erbij: stel eerst vragen als er informatie ontbreekt, en noem aan het eind je aannames. Geef alleen de instructie."
+    instructie_check:
+      - "Klopt dit met hoe jij werkt?"
+      - "Staat het voorbeeld van goed erin?"
+      - "Staat erin dat Copilot eerst vragen stelt en zijn aannames noemt?"
+    instructie_regel: "Schrijf je later zelf een instructie? Zet die laatste 2 regels er altijd in."
+    inrichten_tekst: "Je bestand doet het werk. Copilot schrijft een handleiding voor jou: wat je elke week doet, en wat je doet als het misgaat."
+    inrichten_prompt: "Zet in een korte lijst wat ik elke week doe om mijn bestand bij te werken, en wat ik doe als het misgaat. Schrijf daarna de 3 vragen die ik elke week aan Copilot stel over het resultaat. Geef alleen de lijst en de vragen."
+    inrichten_check_titel: "Werkt het straks ook op je echte bestand?"
+    inrichten_check:
+      - "Heeft je testbestand dezelfde kolomnamen als het echte?"
+      - "Is de notatie hetzelfde, zoals datums en getallen met een komma?"
+      - "Zitten er 3 lastige rijen in: een lege cel, een dubbele en een afwijkende waarde?"
+      - "Kloppen 3 getallen met de bron?"
+    agent_tekst: "Copilot past de instructie van je agent aan met wat in deel 2 werkte. Plak de nieuwe instructie daarna in Agent Builder, bij Configureren, Instructies."
+    agent_prompt: "Dit is de instructie van mijn agent: [plak de instructie]. In ons gesprek werkte dit beter: {verschil}. Pas de instructie aan. Voeg een voorbeeld van het goede resultaat toe, met [invulplekken] voor wat elke keer verandert. Verander verder niets. Laat zien wat je hebt veranderd."
+    resultaat_label: "Plak hier wat Copilot schreef. Pas het aan waar het niet klopt."
+    verder_titel: "Verder? Maak er een agent van"
+    verder_tekst: "Gebruik je dit vaak, of wil je het delen? Zet je instructie in een agent. In deel 4 test je hem."
     agent_stappen:
       - "Open Copilot Chat. Kies Agents en daarna Nieuwe agent."
       - "Ga naar het tabblad Configureren."
       - "Geef de agent een naam en een korte beschrijving."
       - "Plak je instructie in het veld Instructies."
-      - "Voeg 1 of 2 voorbeeldprompts toe."
-      - "Test hem in het testvenster, met een verzonnen voorbeeld."
-      - "Delen? Doe eerst de veiligheidscheck hierboven. Twijfel? Vraag het AI CoE."
-    agent_noot: "De knoppen kunnen er iets anders uitzien. Loop je vast? Vraag het je buddy of {trainer}."
-    na_tests: "Na je 3 tests (komt terug in de showcase): als dit werkt, wat verandert er dan in je werk? Niet in uren, in je eigen woorden."
-    teams: "Mijn werkwijze: {doel}. Tool: {tool}. Versie 0.2 vergeleken met 0.1: {beter}. Dit blijft mensenwerk: {mensenwerk}"
-    bewaar_snel: "Snel bewaren: kopieer het grijze vak en plak het in een Teams-chat met jezelf. Dan heb je het in de showcase bij de hand."
+      - "Staat het antwoord in documenten? Voeg je SharePoint-map toe als kennisbron."
+    agent_noot: "De knoppen kunnen er iets anders uitzien. Loop je vast? Vraag het {trainer}."
+
+  test:
+    titel: "Test het op een nieuw voorbeeld"
+    tijd: 20
+    intro: "Werkt het ook de volgende keer? Dat test je nu, op een nieuw voorbeeld uit je werk. Niet het voorbeeld uit deel 2."
+    punten_label: "Wat moet er zeker in de uitkomst staan? Schrijf het op voordat je test."
+    punten_voorbeeld: "Bijvoorbeeld: de juiste regel, de datum waarop hij ingaat, en bij wie je terechtkunt."
+    test_instructie: "Open in Copilot een tijdelijke chat: een gesprek zonder geheugen, zoals bij een collega die je werk niet kent. Geen tijdelijke chat? Open een nieuw gesprek. Plak je instructie en geef daarna je nieuwe voorbeeld."
+    test_inrichten: "Zet een nieuw bestand in de map, of je 3 lastige rijen. Klik op Alles vernieuwen. Controleer 3 getallen tegen de bron."
+    test_agent: "Open je agent in Agent Builder. Test hem in het testvenster met een verzonnen voorbeeld. Vergelijk met wat de oude versie deed."
+    controle_intro: "Check de uitkomst. Vink aan wat klopt."
+    controle:
+      - "Wat er zeker in moest, staat erin"
+      - "Klopt het? Feiten en bronnen nagekeken"
+      - "Past het? Bij de ontvanger, de toon, PostNL"
+      - "Helpt het? Sneller, beter, consistenter of makkelijker"
+      - "Mag het? Input en output veilig"
+    scores: ["Bruikbaar", "Deels bruikbaar", "Niet bruikbaar"]
+    herstel_label: "Wat moest je zelf nog doen voordat het bruikbaar was?"
+    niet_goed: "Niet goed genoeg? Verander 1 ding in je instructie of je bestand, en test opnieuw met hetzelfde voorbeeld. Zo zie je wat het verschil maakt."
+    klantregel: "Gaat de uitkomst naar een ander? Lees hem helemaal en check hem tegen de bron. Wat Copilot maakt, gaat nooit naar een ander zonder dat jij het hebt gelezen."
+    verder_titel: "Verder? Test op een lastig voorbeeld"
+    verder_tekst: "Bij een gewoon voorbeeld werkt bijna alles. Laat Copilot 3 lastige voorbeelden maken en test er 1. Zie je waar het misgaat? Verbeter dat ene ding."
+    verder_prompt: |-
+      Dit is mijn instructie: {resultaat}
+
+      Ik werk als {functie} bij {afdeling} van PostNL. Bedenk 3 lastige voorbeelden voor deze instructie, passend bij mijn werk: 1 die onvolledig is, 1 die afwijkt van normaal, en 1 waarbij het goede antwoord is "dat weet ik niet" of "dat mag niet". Maak ze kort en verzonnen, zonder echte {gegevens}. Zet bij elk voorbeeld in 1 zin wat een goed antwoord zou doen. Geef alleen de 3 voorbeelden.
+
+  bewaar:
+    titel: "Bewaar en plan"
+    tijd: 15
+    intro: "Je hebt een eerste werkwijze. Nu moet hij zich bewijzen in je echte werk."
+    veilig_intro: "Ga je je werkwijze delen? Check dit eerst."
+    veilig:
+      - "Er gaat alleen data in die binnen Copilot staat, zoals SharePoint. Geen {gegevens}."
+      - "Ik weet wie toegang krijgt als ik dit deel. Ik deel de werkwijze, niet de uitkomsten met informatie over collega's."
+      - "Er gaat geen uitkomst naar buiten zonder dat ik hem heb gelezen."
+    twijfel: "Twijfel? Niet delen. Vraag het eerst aan het AI CoE."
+    plan_intro: "Wanneer gebruik je je werkwijze in je echte werk? Maak het concreet."
+    als_label: "Als ... (een moment in je werk, bijvoorbeeld: als een collega mailt met een vraag)"
+    dan_label: "dan ... (wat je doet, bijvoorbeeld: open ik Copilot en plak ik mijn instructie)"
+    tests:
+      - "Test 1: dag en tijd"
+      - "Test 2: dag en tijd"
+    tests_hulp: "Schrijf een dag en een tijd, zoals \"dinsdag 10:00\". Zet ze nu in je agenda."
+    bewaar_tekst: "Bewaar je werkwijze op de plek waar je werkt, bijvoorbeeld in een notitie naast je mailbox of bij je bestand. De pdf is je bewijs, niet je gereedschap."
+    bewaar_label: "Hier bewaar ik mijn werkwijze"
+    idee_label: "Een idee dat een koppeling tussen systemen of automatisering nodig heeft? Schrijf het op. Het gaat naar het AI CoE. (optioneel)"
+    teams: "Mijn werkwijze: {ontvang}. Getest: {score}. Wat ik nog zelf deed: {herstel}"
     afsluiting: "Zet je pdf in de map Werkwijzen in het Teams-kanaal. Wacht daarna op {trainer} voor de afsluiting."
-    waarom: "Een goed voornemen vergeet je op een drukke dag. Een vast moment in je werk (als dit, dan dat) en een instructie binnen handbereik maken het makkelijk om het echt te doen."
+    waarom: "Een vast moment in je werk (als dit, dan dat) en een werkwijze binnen handbereik maken het makkelijk om het echt te doen."

@@ -1,48 +1,35 @@
 # Sessie 2 HR. Open met ?pilot=hr achter de link.
-# Er is geen blok "tools": HR werkt alleen in Copilot, het HR-systeem heeft nog geen AI.
+# HR werkt alleen in Copilot, het HR-systeem heeft nog geen AI.
 # Alleen wat anders is dan sessie2_basis.yaml. De rest komt uit de basis.
 
-gegevens: persoonsgegevens
-pilot: AI-pilot HR
+gegevens: "persoonsgegevens"
+pilot: "AI-pilot HR"
+
 zijbalk_waarschuwingen:
-- Ververs deze pagina niet. Dan ben je je invoer kwijt.
-- Geen persoonsgegevens in deze app.
-- Geen persoonsgegevens of financiële gegevens uit het HR-systeem in Copilot.
+  - "Ververs deze pagina niet. Dan ben je je invoer kwijt."
+  - "Geen persoonsgegevens in deze app."
+  - "Geen persoonsgegevens of financiële gegevens uit het HR-systeem in Copilot."
+
 start:
-  functie_label: 'Mijn functie (bijvoorbeeld: HR-adviseur, recruiter, medewerker HR Services)'
-  afdeling_label: 'Mijn afdeling of team (bijvoorbeeld: HR Services, Recruitment, Learning & Development)'
-  afdeling_standaard: HR
-stappen:
-  tests:
-    stap_hulp: 'Schrijf wat je doet, niet het nummer. Niet: "Stap 2". Wel: "De regels over verlof uit het beleid op SharePoint samenvatten voor mijn antwoord".'
-    check_te_breed: 'Te breed: "Vragen van managers afhandelen". Dat is een heel proces.'
-    check_concreet: 'Concreet: "De regels over ouderschapsverlof uit het beleid op SharePoint samenvatten in 5 regels, als start voor mijn antwoord aan een manager". 1 handeling, 1 bron, en je weet wanneer je klaar bent.'
-    oplevert_hulp: 'Alleen het resultaat van deze ene stap, niet het eindresultaat van je hele werk. Bijvoorbeeld: "een samenvatting van de regeling, voor mijn antwoord aan de manager".'
-    verder_opties:
-    - 'Doorgaan: mijn stap werkt, ik maak er een vaste werkwijze van'
-    - 'Aanpassen: mijn stap werkt deels, ik maak hem kleiner of anders'
-    - 'Andere stap: deze stap past niet, ik kies een andere uit mijn tabel'
-    - 'Doorverwijzen: mijn stap kan niet in Copilot, er is een koppeling met een ander systeem nodig, zoals het HR-systeem'
-  ontwerp:
-    waarschuwing: 'Vraagt Copilot naar een medewerker, een naam of een personeelsnummer? Antwoord in algemene woorden: "een medewerker met een vraag over verlof".'
-  instructie:
-    velden:
-      doel: 'Doel: wat lever je op, en voor wie? Bijvoorbeeld: "een concept voor een antwoord aan een manager, dat ik zelf verstuur"'
-      input: 'Context: wat geef je Copilot elke keer mee, en waar komt het vandaan? Bijvoorbeeld: "de vraag van de manager in algemene woorden, en de regeling op SharePoint"'
-      aanpak: 'Actie: wat moet Copilot doen, en in welke volgorde? Zet elke stap op een nieuwe regel. Bijvoorbeeld: "1. Vat de vraag samen. 2. Zoek het antwoord in de regeling. 3. Schrijf een concept."'
-      output: 'Verwachting: hoe ziet het resultaat eruit? Lengte, opbouw en toon. Bijvoorbeeld: "maximaal 10 regels, je-vorm, zakelijk en vriendelijk, sluit af met wat de manager nu moet doen"'
-    kleuren:
-    - 'Groen: data binnen Copilot waar ik zelf bij kan, zoals SharePoint. Geen persoonsgegevens of financiële gegevens uit het HR-systeem.'
-    - 'Oranje: ik twijfel'
-    - 'Rood: persoonsgegevens of financiële gegevens uit het HR-systeem, of data van buiten Copilot'
-    uitzoeken_prompt: 'Ik wil deze soort input gebruiken voor een taak: [beschrijf de input, plak geen echte gegevens]. Zitten hier persoonsgegevens of financiële gegevens in? Leg in 3 zinnen uit waarom wel of niet. Wat kan ik weglaten of algemeen maken?'
-    verzonnen_prompt: 'Maak 1 verzonnen voorbeeld van [soort input, bijvoorbeeld: een mail van een manager over verlof van een medewerker] voor mijn werk als {functie} bij {afdeling}. Gebruik geen echte namen, personeelsnummers, salarissen of medische informatie. Maak het realistisch, maar duidelijk verzonnen.'
+  functie_label: "Mijn functie (bijvoorbeeld: HR-adviseur, recruiter, medewerker HR Services)"
+  afdeling_label: "Mijn afdeling of team (bijvoorbeeld: HR Services, Recruitment, Learning & Development)"
+  afdeling_standaard: "HR"
+
+delen:
+  verder:
+    idee_voorbeeld: "Bijvoorbeeld: brieven maken op basis van een vaste template, of 1 overzicht uit de Excels die ik elke week krijg."
+    ontvang_voorbeeld: "Bijvoorbeeld: een brief op basis van de juiste template, met [invulplekken] voor wat per medewerker verandert, voor een manager."
+
+  vraag:
+    data: "Gebruik wat op SharePoint staat. Geen persoonsgegevens of financiële gegevens uit het HR-systeem in Copilot, en geen verzuim- of gezondheidsgegevens per persoon. Vraagt Copilot naar een naam of een personeelsnummer? Antwoord in algemene woorden: \"een medewerker met een vraag over verlof\"."
+
   test:
-    waarschuwing: Geen persoonsgegevens of financiële gegevens uit het HR-systeem in Copilot. Maak het algemeen of verzin een voorbeeld dat erop lijkt.
-    klantregel: Gaat de tekst naar een medewerker of manager? Lees hem helemaal en check de gegevens tegen het beleid of het dossier. Een tekst van AI gaat nooit naar een ander zonder dat jij hem hebt gelezen.
+    punten_voorbeeld: "Bijvoorbeeld: de juiste template, de regel die geldt, en wat de medewerker nu moet doen."
+    klantregel: "Gaat de uitkomst naar een medewerker of manager? Lees hem helemaal en check hem tegen het beleid of het dossier. Wat Copilot maakt, gaat nooit naar een ander zonder dat jij het hebt gelezen."
+
   bewaar:
     veilig:
-    - Welke data gaat erin? Alleen data binnen Copilot, zoals SharePoint. Geen persoonsgegevens of financiële gegevens uit het HR-systeem
-    - Wie krijgt toegang als ik dit deel? Dat weet ik. Ik deel de instructie, niet de uitkomsten met informatie over collega's
-    - Gaat er output naar buiten zonder dat ik kijk? Nee
-    als_label: 'Als ... (een moment in je werk, bijvoorbeeld: als een manager mailt met een vraag over verlof)'
+      - "Er gaat alleen data in die binnen Copilot staat, zoals SharePoint. Geen persoonsgegevens of financiële gegevens uit het HR-systeem."
+      - "Ik weet wie toegang krijgt als ik dit deel. Ik deel de werkwijze, niet de uitkomsten met informatie over collega's."
+      - "Er gaat geen uitkomst naar buiten zonder dat ik hem heb gelezen."
+    als_label: "Als ... (een moment in je werk, bijvoorbeeld: als er een ticket binnenkomt voor een brief)"
