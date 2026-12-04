@@ -17,5 +17,6 @@ Pilot copilot
 Zelfde opbouw als de kickoff.
 - `sessie2_basis.yaml`: de route, prompts en uitleg.
 - `sessie2_<afdeling>.yaml`: alleen wat per afdeling verschilt. `gegevens` vult `{gegevens}` in, bijvoorbeeld "klantgegevens".
-- Heeft het systeem van de afdeling eigen AI? Zet dan een blok `tools` en de teksten met `_sf` in het afdelingsbestand. Zie `sessie2_cc.yaml`.
+- Opbouw sinds december 2026: 5 delen (Waar ga je mee verder, Vraag kijk scherp aan, Leg vast wat werkte, Test, Bewaar en plan). Elk deel heeft een blok "Verder?" voor gevorderden. De teksten staan onder `delen`.
+- `sessie2_cc.yaml` is van de oude opbouw (blok `stappen`, `tools`, `_sf`). De app leest daar nu alleen nog de algemene velden uit, zoals pilot, gegevens en codewoorden. Werk het bij voordat CC sessie 2 opnieuw doet.
 - Nieuwe afdeling: kopieer `sessie2_hr.yaml` en vervang de voorbeelden.
