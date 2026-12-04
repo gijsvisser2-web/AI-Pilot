@@ -331,7 +331,7 @@ elif ss.stap == 1:
         st.write(s["hulp_tekst"])
         prompt(vul_in(s["hulp_prompt"]))
     idee = bewaar_tekst(s["idee_label"], "idee", area=True, placeholder=s.get("idee_voorbeeld", ""))
-    st.info(s["grens_tekst"])
+    st.error(s["grens_tekst"], icon="⛔")
     soort = bewaar_keuze(s["soort_vraag"], s["soorten"], "soort")
     ontvang = bewaar_tekst(s["ontvang_label"], "ontvang", area=True, placeholder=s.get("ontvang_voorbeeld", ""))
     navigatie(
@@ -350,6 +350,9 @@ elif ss.stap == 2:
     st.markdown(f"#### {s['a_titel']}")
     st.write(s["a_tekst_agent"] if met_agent else s["a_tekst"])
     st.caption("🔒 " + s["data"])
+    with st.expander("➕ " + s["verzonnen_titel"]):
+        st.write(s["verzonnen_tekst"])
+        prompt(s["verzonnen_prompt"], "Testbestand met verzonnen rijen")
     st.markdown(f"#### {s['b_titel']}")
     lijst(s["b_vragen"])
     st.markdown(f"#### {s['c_titel']}")
@@ -358,16 +361,15 @@ elif ss.stap == 2:
         st.caption(s["c_tekst_agent"])
     for z in s["zetten"]:
         st.markdown(f"**{z['label']}**  \n:gray[{z['voorbeeld']}]")
-    st.divider()
-    st.markdown(f"#### {s['werkte_titel']}")
-    st.write(s["werkte_tekst"])
-    verschil = bewaar_tekst(s["verschil_label"], "verschil", placeholder=s.get("verschil_voorbeeld", ""))
+    # Het Excel-blok hoort bij de laatste manier: Vraag naar de beste weg.
     with st.expander("➕ " + s["verder_titel"]):
         st.write(s["verder_tekst"])
         prompt(s["verder_prompt"])
         st.caption(s["verder_tip"])
-        st.write(s["verzonnen_tekst"])
-        prompt(s["verzonnen_prompt"], "Testbestand met verzonnen rijen")
+    st.divider()
+    st.markdown(f"#### {s['werkte_titel']}")
+    st.write(s["werkte_tekst"])
+    verschil = bewaar_tekst(s["verschil_label"], "verschil", placeholder=s.get("verschil_voorbeeld", ""))
     navigatie(bool(verschil), "Schrijf op wat het verschil maakte.")
 
 elif ss.stap == 3 and not ss.code2:

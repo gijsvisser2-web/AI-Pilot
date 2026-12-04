@@ -98,10 +98,11 @@ delen:
     werkte_tekst: "Schrijf op welke verbetering het verschil maakte. In deel 3 maak je hier een vaste werkwijze van, zodat je het de volgende keer in 1 keer goed krijgt."
     verschil_label: "Wat maakte het verschil? (1 regel)"
     verschil_voorbeeld: "Bijvoorbeeld: toen ik liet zien hoe het eruit moest zien."
-    verder_titel: "Verder? Moet dit elke keer precies zo? Laat Copilot je het 1 keer leren inrichten"
-    verder_tekst: "Voor werk dat elke week hetzelfde is, zoals Excel-bestanden samenvoegen of opschonen. Je richt het 1 keer in, bijvoorbeeld met Power Query in Excel. Daarna klik je op Vernieuwen."
+    verder_titel: "Wil je het 1 keer inrichten in Excel of Word? Zo begin je"
+    verder_tekst: "Is je werk elke week hetzelfde, zoals Excel-bestanden samenvoegen of opschonen? Onderzoek dan met Copilot of je het 1 keer kunt inrichten in Excel of Word, bijvoorbeeld met Power Query. Daarna klik je alleen nog op Vernieuwen."
     verder_prompt: "Ik wil [dit] elke keer op dezelfde manier in [Excel / Word / PowerPoint]. Leer me het 1 keer in te richten, stap voor stap, 1 stap tegelijk. Wacht na elke stap tot ik 'klaar' zeg. Krijg ik een foutmelding, dan plak ik die hier."
     verder_tip: "Voeg je bestanden samen? Zet het hoofdbestand in een andere map dan de bronbestanden."
+    verzonnen_titel: "Mag je bestand niet in Copilot? Maak eerst een testbestand"
     verzonnen_tekst: "Staan er {gegevens} in je bestand? Laat Copilot dan een testbestand maken op basis van alleen je kolomnamen."
     verzonnen_prompt: "Dit zijn de kolomnamen van mijn bestand: [kolomnamen]. Maak 50 verzonnen rijen met dezelfde kolommen en dezelfde notatie. Zet er 3 lastige rijen tussen: 1 met een lege cel, 1 dubbele en 1 met een afwijkende waarde. Geef het als tabel."
 
