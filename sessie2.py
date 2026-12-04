@@ -350,13 +350,18 @@ elif ss.stap == 2:
     st.title(s["titel"])
     tijd(s["tijd"])
     st.write(s["intro"])
+    if (ss.get("ontvang") or "").strip():
+        st.info(f"**{s['ontvang_kop']}** {ss['ontvang'].strip()}")
+    met_agent = ss.get("start") == D["verder"]["start_opties"][1]
     st.markdown(f"#### {s['a_titel']}")
-    st.write(s["a_tekst"])
+    st.write(s["a_tekst_agent"] if met_agent else s["a_tekst"])
     st.caption("🔒 " + s["data"])
     st.markdown(f"#### {s['b_titel']}")
     lijst(s["b_vragen"])
     st.markdown(f"#### {s['c_titel']}")
     st.write(s["c_tekst"])
+    if met_agent:
+        st.caption(s["c_tekst_agent"])
     for z in s["zetten"]:
         st.markdown(f"**{z['label']}**  \n:gray[{z['voorbeeld']}]")
     st.markdown(f"#### {s['d_titel']}")
