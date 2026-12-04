@@ -236,8 +236,8 @@ def maak_pdf():
     tekst(ss.get("vastgelegd", ""), mono=True)
     kop("4. Test")
     tekst("Dit moest er zeker in staan: " + ss.get("punten", ""))
-    tekst("Score: " + (ss.get("score") or "-"))
-    tekst("Wat ik zelf nog moest doen: " + ss.get("herstel", ""))
+    tekst("Meteen bruikbaar: " + (ss.get("score") or "-"))
+    tekst("Wat ik zelf nog aanpaste: " + (ss.get("herstel") or "niets"))
     kop("5. Mijn plan")
     tekst(als_dan())
     tekst("Hier bewaar ik mijn werkwijze: " + ss.get("bewaarplek", ""))
@@ -254,7 +254,7 @@ def samenvatting():
         [
             f"Wat ik wil ontvangen: {ss.get('ontvang', '')}",
             f"Wat het verschil maakte: {ss.get('verschil', '')}",
-            f"Test: {ss.get('score') or '-'}",
+            f"Meteen bruikbaar: {ss.get('score') or '-'}",
             als_dan(),
             f"Testmomenten: {tests}",
             f"Mijn werkwijze: {ss.get('vastgelegd', '')}",
@@ -424,24 +424,26 @@ elif ss.stap == 4:
     st.title(s["titel"])
     tijd(s["tijd"])
     st.write(s["intro"])
+    st.markdown(f"#### {s['punten_titel']}")
     punten = bewaar_tekst(s["punten_label"], "punten", area=True, placeholder=s.get("punten_voorbeeld", ""))
     r = route() or "tekst"
     st.write(s["test_" + {"tekst": "instructie", "inrichten": "inrichten", "agent": "agent"}[r]])
     if r == "tekst" and ss.get("vastgelegd", "").strip():
         prompt(ss["vastgelegd"].strip(), "Jouw instructie", "een tijdelijke chat in Copilot")
-    st.markdown(f"**{s['controle_intro']}**")
-    for i, regel in enumerate(s["controle"]):
-        bewaar_vinkje(regel, f"c4_{i}")
-    score = bewaar_keuze("Mijn score", s["scores"], "score", horizontal=True)
-    herstel = bewaar_tekst(s["herstel_label"], "herstel", area=True)
-    if score and score != s["scores"][0]:
-        st.info(s["niet_goed"])
+    score = bewaar_keuze(s["score_vraag"], s["scores"], "score")
+    meteen = score == s["scores"][0]
+    herstel = ""
+    if score and not meteen:
+        st.info(s["bijna"] if score == s["scores"][1] else s["niet_goed"])
+        herstel = bewaar_tekst(s["herstel_label"], "herstel", area=True)
+    elif meteen:
+        ss["herstel"] = ""
     st.caption("🔒 " + s["klantregel"])
     if r != "inrichten":
         with st.expander("➕ " + s["verder_titel"]):
             st.write(s["verder_tekst"])
             prompt(vul_in(s["verder_prompt"], resultaat=ss.get("vastgelegd", "")))
-    navigatie(bool(punten) and bool(score) and bool(herstel), "Schrijf op wat er zeker in moet staan, kies een score en vul in wat je zelf nog moest doen.")
+    navigatie(bool(punten) and bool(score) and (meteen or bool(herstel)), "Schrijf je 3 punten op, kies of je de uitkomst meteen kunt gebruiken, en zo niet: wat je zelf nog aanpaste.")
 
 elif ss.stap == 5:
     s = D["bewaar"]
@@ -468,7 +470,7 @@ elif ss.stap == 5:
         st.markdown("**Deel in Teams**")
         st.caption("Kopieer de grijze zin en plak hem in de draad in het Teams-kanaal.")
         st.code(
-            vul_in(s["teams"], ontvang=ss.get("ontvang", ""), score=(ss.get("score") or "").lower(), herstel=ss.get("herstel", "")),
+            vul_in(s["teams"], ontvang=ss.get("ontvang", ""), score=(ss.get("score") or "").lower(), herstel=ss.get("herstel") or "niets"),
             language=None,
             wrap_lines=True,
         )
