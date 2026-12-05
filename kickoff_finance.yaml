@@ -1,0 +1,45 @@
+# Kickoff Finance. Open met ?pilot=finance achter de link.
+# Alleen wat voor Finance anders is dan kickoff_basis.yaml. De rest komt uit de basis.
+# CONCEPT. Open punten staan bij # TODO Gijs.
+
+pilot: "AI-pilot Finance"
+# TODO Gijs: welk systeem gebruikt Finance (SAP of iets anders)? Nu een algemene placeholder.
+extern: "het financiële systeem"
+trainer: "de trainer"
+# TODO Gijs: pilotafspraak Finance onbekend. Welke gegevens mogen in Copilot? Nu de basisregel plus een algemene uitsluiting.
+dataregel: "Gebruik wat je zelf mag zien. Haal geen gegevens uit {extern} naar Copilot. Geen bankgegevens, salarisgegevens of gegevens van leveranciers en klanten per persoon. Twijfel je? Vraag het AI CoE."
+
+zijbalk_waarschuwingen:
+  - "Ververs deze pagina niet. Dan ben je je invoer kwijt."
+  - "Geen persoonsgegevens, bankgegevens of klantgegevens in deze app."
+  # TODO Gijs: pas aan zodra de dataregel voor Finance bekend is.
+  - "Geen gegevens uit {extern} in Copilot."
+
+start:
+  functie_label: "Mijn functie (bijvoorbeeld: controller, financieel administratief medewerker, business analist)"
+  afdeling_label: "Mijn afdeling of team (bijvoorbeeld: Control, Crediteurenadministratie, Financial Accounting)"
+  afdeling_standaard: "Finance"
+
+stappen:
+  resultaat:
+    pijn_voorbeeld: "Bijvoorbeeld: budgethouders vragen steeds waar hun factuur blijft, en elk antwoord kost me tijd."
+    resultaat_voorbeeld: "Bijvoorbeeld: een toelichting voor een budgethouder op de afwijking tussen budget en realisatie deze maand, met de 3 grootste oorzaken."
+    te_groot: "De maandafsluiting doen"
+    beter: "Een toelichting op de 3 grootste afwijkingen tussen budget en realisatie voor een budgethouder"
+    demos:
+      - "Een antwoord opstellen aan een budgethouder die vraagt waarom een factuur nog niet betaald is"
+      - "Een werkinstructie voor het afstemmen van saldi samenvatten in 5 vragen en antwoorden voor een nieuwe collega"
+    weet_niet_prompt: "Bekijk alleen mijn agenda van de afgelopen 2 weken, niet mijn mailbox. Stel me daarna 3 vragen, 1 tegelijk, over werk dat ik regelmatig maak. Geef dan 5 resultaten die ik regelmatig oplever, zoals toelichtingen, overzichten of antwoorden. Geef per resultaat: wat het is, voor wie, en hoe vaak ongeveer. Noem geen bedragen, persoonsgegevens of klantgegevens. Geef alleen een tabel."
+
+  interview:
+    waarschuwing: "Vraagt Copilot naar een bedrag, een leverancier of een factuurnummer? Antwoord in algemene woorden: \"een factuur van een leverancier die nog openstaat\"."
+
+  kies:
+    stap_hulp: "Beschrijf in woorden wat je in deze stap doet, niet het nummer uit de tabel. Bijvoorbeeld: \"De oorzaken van een budgetafwijking in gewone taal uitleggen voor een budgethouder.\""
+    punten_hulp: "Bedenk 3 dingen die in de uitkomst moeten staan om deze stap bruikbaar te maken. Zo kun je straks controleren of de uitkomst van Copilot goed is. Bij een toelichting op een afwijking kan dat zijn: de grootte van de afwijking, de oorzaak en of hij eenmalig of blijvend is. Lukt het niet om 3 punten te noemen? Dan is je stap waarschijnlijk te groot."
+
+  eerste:
+    # TODO Gijs: heeft het financiële systeem AI? Nee: alleen Copilot (uit de basis), zoals bij HR.
+    bronnen_tip:
+      extern: "Werk in {extern} alleen met de post waar je nu mee bezig bent. Kopieer niets uit {extern} naar Copilot of naar deze app."
+    klantregel: "Gaat de tekst naar een budgethouder of collega? Lees hem helemaal en check elk bedrag en elke datum tegen de bron. Een tekst van AI gaat nooit naar een ander zonder dat jij hem hebt gelezen."
