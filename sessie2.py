@@ -411,7 +411,7 @@ elif ss.stap == 3:
     vastgelegd = ""
     if r:
         vastgelegd = bewaar_tekst(s["resultaat_label"], "vastgelegd", area=True)
-        if r != "inrichten":
+        if r == "tekst":
             with st.expander("➕ " + s["verder_titel"]):
                 st.write(s["verder_tekst"])
                 st.markdown("\n".join(f"{i}. {x}" for i, x in enumerate(s["agent_stappen"], 1)))

@@ -150,7 +150,7 @@ delen:
     punten_voorbeeld: "Bijvoorbeeld: de juiste regel, de datum waarop hij ingaat, en bij wie je terechtkunt."
     test_instructie: "Open in Copilot een tijdelijke chat: een gesprek zonder geheugen, zoals bij een collega die je werk niet kent. Geen tijdelijke chat? Open een nieuw gesprek. Plak je instructie en geef daarna je nieuwe voorbeeld."
     test_inrichten: "Zet een nieuw bestand in de map, of je 3 lastige rijen. Klik op Alles vernieuwen. Controleer 3 getallen tegen de bron."
-    test_agent: "Open je agent in Agent Builder. Test hem in het testvenster met een nieuw voorbeeld uit je werk. Kun je de uitkomst meteen gebruiken?"
+    test_agent: "Open je agent in Agent Builder. Test hem in het testvenster met een nieuw voorbeeld uit je werk."
     score_vraag: "Staan je punten erin, en kun je de uitkomst meteen gebruiken?"
     scores: ["Ja, meteen", "Bijna, met een beetje maatwerk", "Nee"]
     bijna: "Een beetje maatwerk is prima als het je veel werk scheelt. Wil je het toch beter? Verander 1 ding in je instructie en test opnieuw."
