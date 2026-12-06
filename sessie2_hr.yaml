@@ -21,9 +21,9 @@ start:
 delen:
   verder:
     idee_voorbeeld: "Bijvoorbeeld: brieven maken op basis van een vaste template, of 1 overzicht uit de Excels die ik elke week krijg."
-    ontvang_voorbeeld: "Bijvoorbeeld: een brief op basis van de juiste template, met [invulplekken] voor wat per medewerker verandert, voor een manager."
 
   vraag:
+    ontvang_voorbeeld: "Bijvoorbeeld: een brief met de juiste template. Bovenaan de regel die geldt, daarna wat de medewerker moet doen. [Invulplekken] voor wat per medewerker verandert."
     # Pilotafspraak HR: ticketgegevens mogen in Copilot, zoals HR nu al werkt. Niet in deze app.
     data: "Gebruik wat op SharePoint staat. Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Typ geen persoonsgegevens in deze app."
 
