@@ -4,3 +4,7 @@ __pycache__/
 # Claude Code: lokale overrides en persoonlijke instructies
 CLAUDE.local.md
 .claude/settings.local.json
+
+# Geheimen: nooit in Git
+.env
+.env.*
