@@ -5,12 +5,12 @@ pilot: "AI-pilot HR"
 extern: "het HR-systeem"
 trainer: "de trainer"
 # Pilotafspraak HR: ticketgegevens mogen in Copilot, zoals HR nu al werkt. Gelijk aan sessie2_hr.yaml. Niet in deze app.
-dataregel: "Wat in SharePoint staat, gebruik je in Copilot. Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag het AI CoE."
+dataregel: "Alles wat op SharePoint staat, mag je gebruiken. Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag de trainer om mee te kijken."
 
 zijbalk_waarschuwingen:
   - "Ververs deze pagina niet. Dan ben je je invoer kwijt."
   - "Geen persoonsgegevens in deze app."
-  - "Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon."
+  - "Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon."
 
 start:
   functie_label: "Mijn functie (bijvoorbeeld: HR-adviseur, recruiter, medewerker HR Services)"
@@ -29,7 +29,7 @@ stappen:
     weet_niet_prompt: "Bekijk alleen mijn agenda van de afgelopen 2 weken, niet mijn mailbox. Stel me daarna 3 vragen, 1 tegelijk, over werk dat ik regelmatig maak. Geef dan 5 resultaten die ik regelmatig oplever, zoals antwoorden, overzichten of updates. Geef per resultaat: wat het is, voor wie, en hoe vaak ongeveer. Noem geen persoonsgegevens. Geef alleen een tabel."
 
   interview:
-    waarschuwing: "Vraagt Copilot om details? Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon."
+    waarschuwing: "Vraagt Copilot om details? Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit {extern} en geen verzuim- of gezondheidsgegevens per persoon."
 
   kies:
     stap_hulp: "Beschrijf in woorden wat je in deze stap doet, niet het nummer uit de tabel. Bijvoorbeeld: \"De belangrijkste punten uit een HR-beleidsdocument samenvatten voor mijn antwoord aan een manager.\""

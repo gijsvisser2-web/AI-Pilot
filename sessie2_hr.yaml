@@ -11,7 +11,7 @@ trainer: "de trainer"
 zijbalk_waarschuwingen:
   - "Ververs deze pagina niet. Dan ben je je invoer kwijt."
   - "Geen persoonsgegevens in deze app."
-  - "Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon."
+  - "Alles wat op SharePoint staat, mag je gebruiken. Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag {trainer} om mee te kijken."
 
 start:
   functie_label: "Mijn functie (bijvoorbeeld: HR-adviseur, recruiter, medewerker HR Services)"
@@ -20,12 +20,12 @@ start:
 
 delen:
   verder:
-    idee_voorbeeld: "Bijvoorbeeld: brieven maken op basis van een vaste template, of 1 overzicht uit de Excels die ik elke week krijg."
+    idee_voorbeeld: "Bijvoorbeeld: bij een ticket de juiste brieventemplate kiezen en die invullen met de gegevens uit het ticket. Of elke week 1 overzicht maken uit losse Excels."
 
   vraag:
     ontvang_voorbeeld: "Bijvoorbeeld: een brief met de juiste template. Bovenaan de regel die geldt, daarna wat de medewerker moet doen. [Invulplekken] voor wat per medewerker verandert."
     # Pilotafspraak HR: ticketgegevens mogen in Copilot, zoals HR nu al werkt. Niet in deze app.
-    data: "Gebruik wat op SharePoint staat. Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Typ geen persoonsgegevens in deze app."
+    data: "Alles wat op SharePoint staat, mag je gebruiken. Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag {trainer} om mee te kijken. Typ geen persoonsgegevens in deze app."
 
   test:
     punten_voorbeeld: "Bijvoorbeeld: de juiste template, de regel die geldt, en wat de medewerker nu moet doen."
@@ -33,7 +33,7 @@ delen:
 
   bewaar:
     veilig:
-      - "Gegevens uit Topdesk of een ticket mogen in Copilot, zoals je nu al werkt. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon."
+      - "Alles wat op SharePoint staat, mag je gebruiken. Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag {trainer} om mee te kijken."
       - "Ik weet wie toegang krijgt als ik dit deel. Ik deel de werkwijze, niet de uitkomsten met informatie over collega's."
       - "Er gaat geen uitkomst naar buiten zonder dat ik hem heb gelezen."
     als_label: "Als ... (een moment in je werk, bijvoorbeeld: als er een ticket binnenkomt voor een brief)"
