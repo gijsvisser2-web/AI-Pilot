@@ -32,7 +32,7 @@ zijbalk_waarschuwingen:
   - "Geen {gegevens} uit andere systemen in Copilot."
 
 start:
-  tekst: "In de kickoff probeerde je Copilot uit op 1 stap van je werk. Vandaag maak je daar iets van dat je blijft gebruiken: een resultaat waar je tevreden over bent, en de manier waarop je het kreeg."
+  tekst: "In de kickoff probeerde je Copilot uit op 1 stap van je werk. Vandaag maak je daar iets van dat je blijft gebruiken: een resultaat waar je tevreden over bent, en een instructie waarmee je de volgende keer hetzelfde resultaat krijgt."
   zo_werk_je: "Zet deze app links op je scherm en Copilot Chat rechts. Copilot Chat schrijft niet in je bestanden: je krijgt een antwoord, en dat zet jij op de plek waar het moet. Een prompt kopieer je met het icoon rechtsboven in het grijze vak."
   functie_label: "Mijn functie (bijvoorbeeld: adviseur, specialist, teamleider)"
   functie_hulp: "De app zet je functie en afdeling in de prompts. Vul je functie in, niet je naam."
@@ -53,10 +53,7 @@ delen:
     weet_niet_tekst: "Geen probleem. Gebruik de prompt hieronder, of steek je hand op."
     idee_label: "Mijn idee of mijn agent, in 1 zin"
     idee_voorbeeld: "Bijvoorbeeld: antwoorden op vragen van collega's over een werkwijze."
-    ontvang_label: "Wat wil je straks van Copilot krijgen, en voor wie?"
-    ontvang_waarom: "Dit staat in deel 2 bovenaan. Daar check je of het antwoord van Copilot is wat je wilde."
-    ontvang_voorbeeld: "Bijvoorbeeld: een concept-antwoord van 5 regels aan een collega, met de regel uit de werkinstructie."
-    grens_tekst: "**Hier helpt Copilot in deze pilot niet bij:**\n- iets automatisch invoeren in een systeem of in je bestanden op SharePoint\n- gegevens van het ene systeem naar het andere halen\n\nGaat je idee hierover? Kies met {trainer} een kleiner stuk dat Copilot wel kan. Je hele idee schrijf je op in deel 5."
+    grens_tekst: "**Hier helpt Copilot in deze pilot niet bij:**\n- iets automatisch invoeren in een systeem of in je bestanden op SharePoint\n- gegevens automatisch van het ene systeem naar het andere halen\n\nGaat je idee hierover? Kies met {trainer} een kleiner stuk dat Copilot wel kan. Je hele idee schrijf je op in deel 5."
     hulp_titel: "Weet je niet waar je mee verder gaat? Laat Copilot meedenken"
     hulp_tekst: "Plak deze prompt in Copilot Chat. Kies daarna 1 van de voorstellen."
     hulp_prompt: "Ik werk als {functie} bij {afdeling} van PostNL. Stel me 3 vragen, 1 tegelijk, over werk dat ik deze week deed en dat steeds terugkomt. Stel daarna 3 dingen voor die Copilot voor mij kan maken: een tekst, een overzicht, een analyse, een voorbereiding of een check. Zeg per voorstel in 1 zin wat ik krijg en voor wie. Noem geen {gegevens}."
@@ -65,9 +62,12 @@ delen:
     titel: "Vraag, kijk, scherp aan"
     tijd: 35
     intro: "Nu maak je met Copilot wat je in deel 1 hebt opgeschreven. Je begint met een gewone vraag. Daarna verbeter je het antwoord, stap voor stap."
-    ontvang_kop: "Dit wil je ontvangen:"
+    ontvang_kop: "Voordat je begint: wat is goed?"
+    ontvang_tekst: "Schrijf op welk resultaat je verwacht: wat erin moet staan en hoe het eruitziet. Hoe beter je dat weet, hoe makkelijker je Copilot bijstuurt."
+    ontvang_label: "Dit resultaat verwacht ik"
+    ontvang_voorbeeld: "Bijvoorbeeld: een antwoord van 5 regels. Eerst de regel uit de werkinstructie, daarna wat je collega moet doen."
     a_titel: "Stap 1. Begin gewoon"
-    a_tekst: "Open een nieuw gesprek in Copilot Chat. Vraag in 1 zin om wat je wilt ontvangen. Nog zonder hulp of voorbeeldprompt: je ziet zo waar je begint."
+    a_tekst: "Open een nieuw gesprek in Copilot Chat. Vraag in 1 zin om het resultaat dat je hierboven opschreef. Nog zonder hulp of voorbeeldprompt: je ziet zo waar je begint."
     a_tekst_agent: "Open je agent. Geef hem een echte vraag uit je werk, zoals je hem normaal gebruikt. Je ziet zo wat de agent nu al goed doet en wat niet."
     b_titel: "Stap 2. Beoordeel het antwoord"
     b_vragen:
@@ -184,6 +184,6 @@ delen:
     bewaar_tekst: "Bewaar je werkwijze op de plek waar je werkt, bijvoorbeeld in een notitie naast je mailbox of bij je bestand. De pdf is je bewijs, niet je gereedschap."
     bewaar_label: "Hier bewaar ik mijn werkwijze"
     idee_label: "Een idee dat een koppeling tussen systemen of automatisering nodig heeft? Schrijf het op. Het gaat naar het AI CoE. (optioneel)"
-    teams: "Mijn werkwijze: {ontvang}. Meteen bruikbaar: {score}. Wat ik zelf nog aanpaste: {herstel}"
+    teams: "Wat ik maak: {ontvang}. Meteen bruikbaar: {score}. Wat ik zelf nog aanpaste: {herstel}"
     afsluiting: "Zet je pdf in de map Werkwijzen in het Teams-kanaal. Wacht daarna op {trainer} voor de afsluiting."
     waarom: "Een vast moment in je werk (als dit, dan dat) en een werkwijze binnen handbereik maken het makkelijk om het echt te doen."

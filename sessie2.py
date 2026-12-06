@@ -227,8 +227,8 @@ def maak_pdf():
     kop("1. Waar ik mee verderga")
     tekst("Functie: " + ss.get("functie", "") + ", afdeling: " + ss.get("afdeling", ""))
     tekst("Idee: " + ss.get("idee", ""))
-    tekst("Wat ik wil ontvangen: " + ss.get("ontvang", ""))
     kop("2. Wat werkte")
+    tekst("Dit resultaat verwacht ik: " + ss.get("ontvang", ""))
     tekst("Wat het verschil maakte: " + ss.get("verschil", ""))
     kop("3. Mijn werkwijze")
     tekst("Gemaakt: " + (ss.get("gemaakt") or "-"))
@@ -251,7 +251,7 @@ def samenvatting():
     tests = "; ".join(ss.get(f"plan{i}", "") for i in range(1, len(D["bewaar"]["tests"]) + 1))
     return "\n".join(
         [
-            f"Wat ik wil ontvangen: {ss.get('ontvang', '')}",
+            f"Dit resultaat verwacht ik: {ss.get('ontvang', '')}",
             f"Wat het verschil maakte: {ss.get('verschil', '')}",
             f"Meteen bruikbaar: {ss.get('score') or '-'}",
             als_dan(),
@@ -331,20 +331,17 @@ elif ss.stap == 1:
         prompt(vul_in(s["hulp_prompt"]))
     idee = bewaar_tekst(s["idee_label"], "idee", area=True, placeholder=s.get("idee_voorbeeld", ""))
     st.error(s["grens_tekst"], icon="⛔")
-    ontvang = bewaar_tekst(s["ontvang_label"], "ontvang", area=True, placeholder=s.get("ontvang_voorbeeld", ""))
-    st.caption(s["ontvang_waarom"])
-    navigatie(
-        bool(start) and bool(idee) and bool(ontvang),
-        "Vul je idee in en schrijf op wat je van Copilot wilt krijgen.",
-    )
+    navigatie(bool(start) and bool(idee), "Kies waar je mee verdergaat en vul je idee in.")
 
 elif ss.stap == 2:
     s = D["vraag"]
     st.title(s["titel"])
     tijd(s["tijd"])
     st.write(s["intro"])
-    if (ss.get("ontvang") or "").strip():
-        st.info(f"**{s['ontvang_kop']}** {ss['ontvang'].strip()}")
+    # De meetlat staat direct voor stap 1: daar vraag je erom, in stap 2 toets je eraan.
+    st.markdown(f"#### {s['ontvang_kop']}")
+    st.write(s["ontvang_tekst"])
+    ontvang = bewaar_tekst(s["ontvang_label"], "ontvang", area=True, placeholder=s.get("ontvang_voorbeeld", ""))
     met_agent = ss.get("start") == D["verder"]["start_opties"][1]
     st.markdown(f"#### {s['a_titel']}")
     st.write(s["a_tekst_agent"] if met_agent else s["a_tekst"])
@@ -369,7 +366,7 @@ elif ss.stap == 2:
     st.markdown(f"#### {s['werkte_titel']}")
     st.write(s["werkte_tekst"])
     verschil = bewaar_tekst(s["verschil_label"], "verschil", placeholder=s.get("verschil_voorbeeld", ""))
-    navigatie(bool(verschil), "Schrijf op wat het verschil maakte.")
+    navigatie(bool(ontvang) and bool(verschil), "Schrijf op welk resultaat je verwacht en wat het verschil maakte.")
 
 elif ss.stap == 3 and not ss.code2:
     s = D["wacht"]
