@@ -23,7 +23,8 @@ delen:
     idee_voorbeeld: "Bijvoorbeeld: bij een ticket de juiste brieventemplate kiezen en die invullen met de gegevens uit het ticket. Of elke week 1 overzicht maken uit losse Excels."
 
   vraag:
-    ontvang_voorbeeld: "Bijvoorbeeld: een brief met de juiste template. Bovenaan de regel die geldt, daarna wat de medewerker moet doen. [Invulplekken] voor wat per medewerker verandert."
+    ontvang_voorbeeld: "Bijvoorbeeld: een brief op de juiste template, ingevuld met de gegevens uit het ticket. Bovenaan de regel die geldt, daarna wat de medewerker moet doen."
+    a_tekst: "Open een nieuw gesprek in Copilot Chat. Voeg eerst toe wat Copilot nodig heeft, zoals het ticket en de template. Typ daarna 1 korte zin waarin je vraagt om het resultaat dat je hierboven beschreef. Nog zonder hulp of voorbeeldprompt: zo zie je waar je begint."
     # Pilotafspraak HR: ticketgegevens mogen in Copilot, zoals HR nu al werkt. Niet in deze app.
     data: "Alles wat op SharePoint staat, mag je gebruiken. Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag {trainer} om mee te kijken. Typ geen persoonsgegevens in deze app."
 

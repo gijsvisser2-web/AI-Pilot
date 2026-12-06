@@ -67,7 +67,7 @@ delen:
     ontvang_label: "Dit resultaat verwacht ik"
     ontvang_voorbeeld: "Bijvoorbeeld: een antwoord van 5 regels. Eerst de regel uit de werkinstructie, daarna wat je collega moet doen."
     a_titel: "Stap 1. Begin gewoon"
-    a_tekst: "Open een nieuw gesprek in Copilot Chat. Typ 1 korte zin waarin je Copilot vraagt om het resultaat dat je hierboven beschreef. Nog zonder hulp of voorbeeldprompt: zo zie je waar je begint."
+    a_tekst: "Open een nieuw gesprek in Copilot Chat. Voeg eerst toe wat Copilot nodig heeft, zoals de mail, het bestand of de werkinstructie. Typ daarna 1 korte zin waarin je vraagt om het resultaat dat je hierboven beschreef. Nog zonder hulp of voorbeeldprompt: zo zie je waar je begint."
     a_tekst_agent: "Open je agent. Geef hem een echte vraag uit je werk, zoals je hem normaal gebruikt. Je ziet zo wat de agent nu al goed doet en wat niet."
     b_titel: "Stap 2. Beoordeel het antwoord"
     b_tekst: "Kijk nu naar het antwoord van Copilot."
