@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# Claude Code: lokale overrides en persoonlijke instructies
+CLAUDE.local.md
+.claude/settings.local.json
