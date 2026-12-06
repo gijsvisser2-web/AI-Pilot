@@ -229,7 +229,8 @@ def maak_pdf():
     tekst("Idee: " + ss.get("idee", ""))
     kop("2. Wat werkte")
     tekst("Dit resultaat verwacht ik: " + ss.get("ontvang", ""))
-    tekst("Wat het verschil maakte: " + ss.get("verschil", ""))
+    tekst("Wat hielp: " + (", ".join(ss.get("hielp", [])) or "-"))
+    tekst("Volgende keer meteen in mijn eerste vraag: " + (ss.get("vooruit") or "-"))
     kop("3. Mijn werkwijze")
     tekst("Gemaakt: " + (ss.get("gemaakt") or "-"))
     tekst(ss.get("vastgelegd", ""), mono=True)
@@ -252,7 +253,7 @@ def samenvatting():
     return "\n".join(
         [
             f"Dit resultaat verwacht ik: {ss.get('ontvang', '')}",
-            f"Wat het verschil maakte: {ss.get('verschil', '')}",
+            f"Wat hielp: {', '.join(ss.get('hielp', [])) or '-'}",
             f"Meteen bruikbaar: {ss.get('score') or '-'}",
             als_dan(),
             f"Testmomenten: {tests}",
@@ -350,6 +351,7 @@ elif ss.stap == 2:
         st.write(s["verzonnen_tekst"])
         prompt(s["verzonnen_prompt"], "Testbestand met verzonnen rijen")
     st.markdown(f"#### {s['b_titel']}")
+    st.write(s["b_tekst"])
     lijst(s["b_vragen"])
     st.markdown(f"#### {s['c_titel']}")
     st.write(s["c_tekst"])
@@ -365,8 +367,12 @@ elif ss.stap == 2:
     st.divider()
     st.markdown(f"#### {s['werkte_titel']}")
     st.write(s["werkte_tekst"])
-    verschil = bewaar_tekst(s["verschil_label"], "verschil", placeholder=s.get("verschil_voorbeeld", ""))
-    navigatie(bool(ontvang) and bool(verschil), "Schrijf op welk resultaat je verwacht en wat het verschil maakte.")
+    ss.setdefault("hielp", [])
+    ss["hielp"] = st.multiselect(s["hielp_label"], s["hielp_opties"], default=ss["hielp"], key="w_hielp", placeholder="Kies 1 of meer")
+    vooruit = bewaar_tekst(s["vooruit_label"], "vooruit", placeholder=s.get("vooruit_voorbeeld", ""))
+    # {verschil} gaat naar de agentprompt in deel 3: die chat heeft het agentgesprek niet gezien.
+    ss["verschil"] = ", ".join(ss["hielp"]).lower() + (f". Volgende keer meteen: {vooruit.strip()}" if vooruit.strip() else "")
+    navigatie(bool(ontvang) and bool(ss["hielp"]), "Schrijf op welk resultaat je verwacht en vink aan wat je deed.")
 
 elif ss.stap == 3 and not ss.code2:
     s = D["wacht"]
