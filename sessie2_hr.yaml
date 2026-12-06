@@ -36,4 +36,5 @@ delen:
       - "Alles wat op SharePoint staat, mag je gebruiken. Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag {trainer} om mee te kijken."
       - "Ik weet wie toegang krijgt als ik dit deel. Ik deel de werkwijze, niet de uitkomsten met informatie over collega's."
       - "Er gaat geen uitkomst naar buiten zonder dat ik hem heb gelezen."
-    als_label: "Als ... (een moment in je werk, bijvoorbeeld: als er een ticket binnenkomt voor een brief)"
+    moment_voorbeeld: "Bijvoorbeeld: maandagochtend, bij de eerste verlofvraag in Topdesk."
+    idee_voorbeeld: "Bijvoorbeeld: de brief komt vanzelf bij het ticket in Topdesk te staan."

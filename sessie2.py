@@ -185,13 +185,6 @@ def latin(t):
     return t.encode("latin-1", "ignore").decode("latin-1")
 
 
-def als_dan():
-    """'Als ..., dan ...' zonder dubbel 'als' of 'dan' als de deelnemer die woorden zelf al typte."""
-    def zonder(tekst, woord):
-        return re.sub(rf"^\s*{woord}\b[\s,]*", "", tekst or "", flags=re.IGNORECASE).strip().rstrip(".")
-    return f"Als {zonder(ss.get('als', ''), 'als')}, dan {zonder(ss.get('dan', ''), 'dan')}."
-
-
 def pdf_naam():
     """Unieke naam, zodat niemand in de Teams-map de pdf van een ander overschrijft."""
     def slug(x):
@@ -239,24 +232,20 @@ def maak_pdf():
     tekst("Meteen bruikbaar: " + (ss.get("score") or "-"))
     tekst("Wat ik zelf nog aanpaste: " + (ss.get("herstel") or "niets"))
     kop("5. Mijn plan")
-    tekst(als_dan())
+    tekst("Eerste keer in echt werk: " + ss.get("moment", ""))
     tekst("Hier bewaar ik mijn werkwijze: " + ss.get("bewaarplek", ""))
-    for i in range(1, len(D["bewaar"]["tests"]) + 1):
-        tekst(f"Test {i}: " + ss.get(f"plan{i}", ""))
     if ss.get("idee_coe", "").strip():
         tekst("Idee voor het AI CoE: " + ss.get("idee_coe", ""))
     return bytes(pdf.output())
 
 
 def samenvatting():
-    tests = "; ".join(ss.get(f"plan{i}", "") for i in range(1, len(D["bewaar"]["tests"]) + 1))
     return "\n".join(
         [
             f"Dit resultaat verwacht ik: {ss.get('ontvang', '')}",
             f"Wat hielp: {', '.join(ss.get('hielp', [])) or '-'}",
             f"Meteen bruikbaar: {ss.get('score') or '-'}",
-            als_dan(),
-            f"Testmomenten: {tests}",
+            f"Eerste keer in echt werk: {ss.get('moment', '')}",
             f"Mijn werkwijze: {ss.get('vastgelegd', '')}",
         ]
     )
@@ -411,9 +400,13 @@ elif ss.stap == 3:
     elif r == "agent":
         st.write(s["agent_tekst"])
         prompt(vul_in(s["agent_prompt"], verschil=ss.get("verschil", "")))
+        st.markdown("**Lees het**")
+        st.write(s["agent_check"])
+        st.caption(s["agent_zonder"])
     vastgelegd = ""
     if r:
-        vastgelegd = bewaar_tekst(s["resultaat_label"], "vastgelegd", area=True)
+        label = s["resultaat_label_inrichten"] if r == "inrichten" else s["resultaat_label"]
+        vastgelegd = bewaar_tekst(label, "vastgelegd", area=True)
         if r == "tekst":
             with st.expander("➕ " + s["verder_titel"]):
                 st.write(s["verder_tekst"])
@@ -427,6 +420,8 @@ elif ss.stap == 4:
     tijd(s["tijd"])
     st.write(s["intro"])
     st.markdown(f"#### {s['punten_titel']}")
+    if (ss.get("ontvang") or "").strip():
+        st.info(f"{s['punten_terug']} {ss['ontvang'].strip()}")
     punten = bewaar_tekst(s["punten_label"], "punten", area=True, placeholder=s.get("punten_voorbeeld", ""))
     r = route() or "tekst"
     st.write(s["test_" + {"tekst": "instructie", "inrichten": "inrichten", "agent": "agent"}[r]])
@@ -452,23 +447,21 @@ elif ss.stap == 5:
     st.title(s["titel"])
     tijd(s["tijd"])
     st.write(s["intro"])
-    st.subheader("Jouw als-dan-plan")
-    st.write(s["plan_intro"])
-    als = bewaar_tekst(s["als_label"], "als")
-    dan = bewaar_tekst(s["dan_label"], "dan")
-    st.caption(s["tests_hulp"])
-    for i, regel in enumerate(s["tests"], 1):
-        bewaar_tekst(regel, f"plan{i}")
+    st.subheader(s["moment_kop"])
+    moment = bewaar_tekst(s["moment_label"], "moment", placeholder=s.get("moment_voorbeeld", ""))
+    st.caption(s["moment_hulp"])
     st.subheader("Bewaar je werkwijze")
-    st.write(s["bewaar_tekst"])
+    st.write(s["bewaar_tekst"][route() or "tekst"] + " " + s["bewaar_pdf"])
     plek = bewaar_tekst(s["bewaar_label"], "bewaarplek")
     st.subheader("Veiligheidscheck")
     st.markdown(f"**{s['veilig_intro']}**")
     veilig = [bewaar_vinkje(regel, f"veilig{i}") for i, regel in enumerate(s["veilig"])]
     st.caption(s["twijfel"])
-    bewaar_tekst(s["idee_label"], "idee_coe", area=True)
+    st.subheader(s["idee_kop"])
+    st.write(s["idee_tekst"])
+    bewaar_tekst(s["idee_label"], "idee_coe", area=True, placeholder=s.get("idee_voorbeeld", ""))
     st.caption(f"💡 {s['waarom']}")
-    if all(veilig) and als and dan and plek:
+    if all(veilig) and moment and plek:
         st.markdown("**Deel in Teams**")
         st.caption("Kopieer de grijze zin en plak hem in de draad in het Teams-kanaal.")
         st.code(
@@ -481,5 +474,5 @@ elif ss.stap == 5:
             st.code(samenvatting(), language=None, wrap_lines=True)
         st.success(s["afsluiting"])
     else:
-        st.caption("Vul je als-dan-plan en je bewaarplek in en zet de 3 vinkjes van de veiligheidscheck. Dan verschijnt de pdf.")
+        st.caption("Vul je eerste moment en je bewaarplek in en zet de 3 vinkjes van de veiligheidscheck. Dan verschijnt de pdf.")
     navigatie()
