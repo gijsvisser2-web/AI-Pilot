@@ -283,8 +283,10 @@ if ss.stap > 0:
         " w.__aiPilotWacht = true; w.addEventListener('beforeunload', function (e) {"
         " e.preventDefault(); e.returnValue = ''; }); } } catch (err) {} }</script>"
     )
-    st.progress(ss.stap / LAATSTE)
-    st.caption(f"Deel {ss.stap} van {LAATSTE}")
+    # Op het pauzescherm staat deel 3 nog niet open: toon "Pauze" en de voortgang van deel 2.
+    pauze = ss.stap == 3 and not ss.get("code2")
+    st.progress((ss.stap - 1 if pauze else ss.stap) / LAATSTE)
+    st.caption("Pauze" if pauze else f"Deel {ss.stap} van {LAATSTE}")
 
 # ---------- delen ----------
 if ss.stap == 0:
