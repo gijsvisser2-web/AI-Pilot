@@ -29,7 +29,7 @@ delen:
     data: "Alles wat op SharePoint staat, mag je gebruiken. Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag {trainer} om mee te kijken. Typ geen persoonsgegevens in deze app."
 
   test:
-    punten_voorbeeld: "Bijvoorbeeld: de juiste template, de regel die geldt, en wat de medewerker nu moet doen."
+    punten_voorbeeld: "Bijvoorbeeld: de juiste template, alle gegevens uit het ticket, en wat de medewerker nu moet doen."
     klantregel: "Gaat de uitkomst naar een medewerker of manager? Lees hem helemaal en check hem tegen het beleid of het dossier. Wat Copilot maakt, gaat nooit naar een ander zonder dat jij het hebt gelezen."
 
   bewaar:
