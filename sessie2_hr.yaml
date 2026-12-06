@@ -33,7 +33,7 @@ delen:
 
   bewaar:
     veilig:
-      - "Alles wat op SharePoint staat, mag je gebruiken. Gegevens uit Topdesk of een ticket mogen ook in Copilot. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon. Twijfel je? Vraag {trainer} om mee te kijken."
+      - "Er gaan alleen gegevens in die mogen: wat op SharePoint staat en gegevens uit Topdesk of een ticket. Geen gegevens uit het HR-systeem en geen verzuim- of gezondheidsgegevens per persoon."
       - "Ik weet wie toegang krijgt als ik dit deel. Ik deel de werkwijze, niet de uitkomsten met informatie over collega's."
       - "Er gaat geen uitkomst naar buiten zonder dat ik hem heb gelezen."
     moment_voorbeeld: "Bijvoorbeeld: maandagochtend, bij de eerste verlofvraag in Topdesk."

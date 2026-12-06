@@ -43,7 +43,7 @@ delen:
   verder:
     titel: "Waar ga je mee verder?"
     tijd: 10
-    intro: "Je neemt je idee uit de kickoff mee, of een agent die je al gebruikt. In dit deel maak je concreet wat je vandaag van Copilot wilt krijgen."
+    intro: "Je neemt je idee uit de kickoff mee, of een agent die je al gebruikt. In dit deel kies je waar je vandaag mee aan de slag gaat."
     start_vraag: "Waar ga je mee verder?"
     start_opties:
       - "Mijn idee uit de kickoff, of iets anders uit mijn werk"
@@ -185,7 +185,7 @@ delen:
       - "Er gaat alleen data in die binnen Copilot staat, zoals SharePoint. Geen {gegevens}."
       - "Ik weet wie toegang krijgt als ik dit deel. Ik deel de werkwijze, niet de uitkomsten met informatie over collega's."
       - "Er gaat geen uitkomst naar buiten zonder dat ik hem heb gelezen."
-    twijfel: "Twijfel? Niet delen. Vraag het eerst aan het AI CoE."
+    twijfel: "Twijfel? Niet delen. Vraag het vandaag aan {trainer}, en daarna aan het AI CoE."
     moment_kop: "Wanneer gebruik je dit de eerstvolgende keer?"
     moment_label: "Mijn eerste keer in echt werk"
     moment_voorbeeld: "Bijvoorbeeld: maandagochtend, bij de eerste vraag van een collega."
