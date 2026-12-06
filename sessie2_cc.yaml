@@ -118,5 +118,5 @@ stappen:
     - Welke data gaat erin? Klantgegevens alleen in Coworker, niet in Copilot
     - Wie krijgt toegang als ik dit deel? Dat weet ik
     - Gaat er output naar een klant zonder dat ik hem heb gelezen en tegen de case heb gecheckt? Nee
-    als_label: 'Als ... (een moment in je werk, bijvoorbeeld: als er een schadeclaim binnenkomt)'
+    moment_voorbeeld: 'Bijvoorbeeld: maandagochtend, bij de eerste schadeclaim.'
     agent_sf: 'Werk je in Coworker? Daar mag je van je instructie een agent maken. Dezelfde regel geldt: pas na 3 goede tests, en eerst de veiligheidscheck. Vraag Gijs hoe het in Coworker werkt.'
