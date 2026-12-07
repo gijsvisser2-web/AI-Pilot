@@ -108,8 +108,11 @@ def bewaar_vinkje(label, k):
 
 def bewaar_keuze(label, opties, k, horizontal=False):
     ss.setdefault(k, None)
-    index = opties.index(ss[k]) if ss[k] in opties else None
-    ss[k] = st.radio(label, opties, index=index, key="w_" + k, horizontal=horizontal)
+    # Index alleen bij de eerste keer tonen. Daarna geldt de widgetstatus:
+    # een index uit ss[k] liep 1 klik achter, waardoor wisselen niet bleef staan.
+    if "w_" + k not in ss:
+        ss["w_" + k] = ss[k] if ss[k] in opties else None
+    ss[k] = st.radio(label, opties, index=None, key="w_" + k, horizontal=horizontal)
     return ss[k]
 
 
