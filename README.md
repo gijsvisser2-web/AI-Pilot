@@ -1,5 +1,27 @@
 # AI-Pilot
-Pilot copilot
+
+Werkplek met tekstbronnen voor AI-adoptie: opdrachtenkaarten, plannen en workshopontwerpen in Markdown of YAML.
+
+**Deze repo is publiek.** Zet hier nooit persoons- of bedrijfsdata. Binaire bestanden (pptx, pdf, xlsx) en niet-publieke stukken staan in de projectbestanden, niet hier.
+
+## Indeling
+
+| Map | Inhoud |
+|---|---|
+| `Adoptiepilots/` | Per afdeling een submap (`HR People/`, `Customer Care/`, `Finance/`, ...) |
+| `Champions netwerk/` | Uitbreiden en professionaliseren van het AI champions netwerk |
+| `Cowork pilot/` | Cowork-pilot |
+| `Workshops plank/` | Ontwerpen die nog niet zijn ingezet |
+| `Snabbels/` | Losse klussen |
+| `Kennis & sjablonen/` | Sjablonen, skills, handleidingen; `Pressure cooker/` is het sjabloon voor een adoptietraject |
+| `Professional Gijs/` | Eigen ontwikkeling |
+| `Archief/` | Afgerond werk |
+
+De projectbestanden volgen dezelfde indeling.
+
+## Streamlit-apps (root)
+
+De apps en hun YAML-bestanden blijven in de root. Ze zijn live gekoppeld via hun bestandsnaam (`app.py`, `sessie2.py`, `sessie3.py`, `mail3.py`); verplaatsen breekt de links die deelnemers gebruiken. Verplaats ze pas als de deployments worden omgezet.
 
 ## Kickoff (app.py)
 - `kickoff_basis.yaml`: de route, prompts en uitleg. Verbeteringen aan de kickoff doe je hier.
