@@ -42,4 +42,5 @@ stappen:
     # TODO Gijs: heeft het financiële systeem AI? Nee: alleen Copilot (uit de basis), zoals bij HR.
     bronnen_tip:
       extern: "Werk in {extern} alleen met de post waar je nu mee bezig bent. Kopieer niets uit {extern} naar Copilot of naar deze app."
-    klantregel: "Gaat de tekst naar een budgethouder of collega? Lees hem helemaal en check elk bedrag en elke datum tegen de bron. Een tekst van AI gaat nooit naar een ander zonder dat jij hem hebt gelezen."
+    # Persona-test 5-12: "check elk bedrag tegen de bron" botste met "niets uit {extern}". Nu: bedragen vul je zelf in, buiten Copilot.
+    klantregel: "Gaat de tekst naar een budgethouder of collega? Zet geen bedragen of datums uit {extern} in Copilot. Vraag Copilot om lege plekken, zoals [bedrag] en [datum]. Vul die zelf in en check ze in {extern}. Een tekst van AI gaat nooit naar een ander zonder dat jij hem hebt gelezen."
